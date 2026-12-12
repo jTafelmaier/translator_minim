@@ -16,14 +16,6 @@ START ANY Main
         | GreaterThan 0
 
 
-START LIST[INTEGER] GetAverage
-    | Length
-    + countItems
-    | To input
-    | Sum
-    | DivideFloat countItems
-
-
 DATA STATISTICS
     - INTEGER count
     - INTEGER average
@@ -31,4 +23,11 @@ DATA STATISTICS
 
 START LIST[INTEGER] GetStatistics
     | STATISTICS Length GetAverage
+
+    START LIST[INTEGER] GetAverage
+        | Length
+        + countItems
+        | To input
+        | Sum
+        | DivideFloat countItems
 
