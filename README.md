@@ -8,6 +8,7 @@
 - safety features
 - capability of extensive automatic parallelization
 
+
 #### Unified syntax:
 ```
 PYTHON                              ONE equivalent
@@ -24,6 +25,7 @@ del X[0]                            X | DeleteAt 0
 [x**2 for x in X]                   X | Map Square
 [x for x in X if x > 10]            X | Filter (GreaterThan 10)
 ```
+
 
 #### Example:
 ```
