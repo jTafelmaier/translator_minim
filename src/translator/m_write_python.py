@@ -176,8 +176,9 @@ def get_text_python_definition(
         text_name_module = dict_definition \
             [m_shared.Import.KEY_NAME_MODULE]
 
-        return "import " \
-            + text_name_module
+        return "from " \
+            + text_name_module \
+            + " import *"
 
     def get_text_python_definition_class():
 

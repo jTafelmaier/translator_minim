@@ -1,0 +1,19 @@
+
+
+
+
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
+
+
+START LIST[INTEGER] GetStatistics
+    | STATISTICS Length GetAverage
+
+    START LIST[INTEGER] GetAverage
+        | Length
+        + countItems
+        | To input
+        | Sum
+        | DivideFloat countItems
+

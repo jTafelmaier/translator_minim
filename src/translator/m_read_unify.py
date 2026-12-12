@@ -13,7 +13,7 @@ from src.auxiliary import m_shared
 def get_list_data_parsed_ll(
     list_file:typing.List):
 
-    KEYWORD_IMPORT = "import"
+    KEYWORD_IMPORT = "IMPORT"
     KEYWORD_DEFINITION_FUNCTION = "START"
     KEYWORD_DEFINITION_DATASTRUCTURE = "DATA"
     KEYWORD_FUNCTION_CALL = "|"

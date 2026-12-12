@@ -2,6 +2,11 @@
 
 
 
+IMPORT m_statistics
+
+
+
+
 START ANY Main
     | To "Test, Hello, World, "
     | Split ", "
@@ -14,20 +19,4 @@ START ANY Main
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
-
-
-DATA STATISTICS
-    - INTEGER count
-    - INTEGER average
-
-
-START LIST[INTEGER] GetStatistics
-    | STATISTICS Length GetAverage
-
-    START LIST[INTEGER] GetAverage
-        | Length
-        + countItems
-        | To input
-        | Sum
-        | DivideFloat countItems
 
