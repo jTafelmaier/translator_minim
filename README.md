@@ -6,8 +6,8 @@
 #### A programming language with:
 - unified syntax: left to right, top to bottom. Few brackets.
 - simplicity / intuitive readability
-- safety features
-- capability of extensive automatic parallelization
+- safety features, static typing
+- potential of extensive automatic parallelization
 
 
 #### Unified syntax:
