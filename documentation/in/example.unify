@@ -7,12 +7,14 @@ START ANY Main
     | Split ", "
     | Filter IsNotEmpty
     | Map Length
-    | GetAverage
+    | GetStatistics
+    | .average
     | WriteToConsole
 
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
+
 
 START LIST[INTEGER] GetAverage
     | Length
@@ -20,4 +22,13 @@ START LIST[INTEGER] GetAverage
     | To input
     | Sum
     | DivideFloat countItems
+
+
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
+
+
+START LIST[INTEGER] GetStatistics
+    | STATISTICS Length GetAverage
 

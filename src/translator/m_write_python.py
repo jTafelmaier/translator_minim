@@ -72,7 +72,7 @@ def get_text_python_definition(
                                     text_input="var_constructor",
                                     dict_function=dict_argument),
                                 list_dicts_arguments)) \
-                    + "))\n" \
+                    + ")) \\\n" \
                     + m_common_functions.get_text_indented_one_level(
                         "(" \
                             + text_input \
