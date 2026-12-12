@@ -4,7 +4,7 @@
 
 
 #### A programming language with:
-- unified syntax
+- unified syntax: left to right, top to bottom. Few brackets.
 - simplicity / intuitive readability
 - safety features
 - capability of extensive automatic parallelization
