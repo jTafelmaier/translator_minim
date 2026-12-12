@@ -4,7 +4,7 @@ import json
 import typing
 
 from src.auxiliary import m_common_functions
-from src.translator import m_read_one
+from src.translator import m_read_unify
 from src.translator import m_write_python
 
 
@@ -30,7 +30,7 @@ def get_text_python(
     #         name_file="ll_tokens.json",
     #         item_json=item_blocks)
 
-    list_data = m_read_one.get_list_data_parsed_ll(item_blocks)
+    list_data = m_read_unify.get_list_data_parsed_ll(item_blocks)
 
     # save_json(
     #         name_file="ll_data.json",

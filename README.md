@@ -1,6 +1,6 @@
 
 
-## ONE
+## UNIFY
 
 
 #### A programming language with:
@@ -12,7 +12,7 @@
 
 #### Unified syntax:
 ```
-  PYTHON                              ONE equivalent
+  PYTHON                              UNIFY equivalent
 -----------------------------------------------------------------------
   not X                               X | Not
   X + 2                               X | Add 2

@@ -2,7 +2,7 @@
 
 import os
 
-from src.translator import m_translator_one_to_python
+from src.translator import m_translator_unify_to_python
 
 
 
@@ -15,11 +15,11 @@ def main():
 
     def translate_file(name_file):
 
-        with open(PATH_DIRECTORY_IN + name_file + ".one", "r", encoding="utf-8") as file_ll:
+        with open(PATH_DIRECTORY_IN + name_file + ".unify", "r", encoding="utf-8") as file_ll:
             text_ll = file_ll \
                 .read()
 
-        text_python_main = m_translator_one_to_python.get_text_python(text_ll)
+        text_python_main = m_translator_unify_to_python.get_text_python(text_ll)
 
         with open(PATH_DIRECTORY_OUT + name_file + ".py", "w", encoding="utf-8") as file_python:
             file_python \

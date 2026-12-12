@@ -5,7 +5,7 @@
 Translator features, in order:
 - importing other files
 - EXPORT / HIDE distinction for definitions
-- built in .one file (auto-generated)?
+- built in .unify file (auto-generated)?
 - type inference checking for literals
 - type inference checking for expressions using built in functions
 - type inference checking for user-defined functions
@@ -24,7 +24,7 @@ Execution speed features:
 
 
 Editor support features:
-- language server for .one
+- language server for unify
 - perhaps prohibit clashing variable names
 - perhaps show argument names when multiple arguments passed
 
@@ -35,5 +35,5 @@ Refactor, in order:
 
 OTHER IDEAS
 - Refactor equivalency verifyer?
-- Translation hub (.one <=> python / javascript / c, etc.)?
+- Translation hub (unify <=> python / javascript / c, etc.)?
 
