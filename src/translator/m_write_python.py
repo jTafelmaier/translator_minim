@@ -161,10 +161,16 @@ def get_text_python_definition(
         def get_text_variable_definitions(
             list_tokens:typing.List):
 
+            text_type_in, \
+            text_name_member = list_tokens
+
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + list_tokens \
-                    [-1] \
-                + ":object"
+                + text_name_member \
+                + ":" \
+                + {
+                    "INTEGER": "int",
+                    "TEXT": "str"} \
+                    [text_type_in]
 
         return list(
                 map(
