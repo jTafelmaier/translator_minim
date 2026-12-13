@@ -5,20 +5,20 @@ import typing
 
 
 
-def nonpython_Unchanged(
+def np_Unchanged(
     item_input:typing.Any):
 
     return item_input
 
 
-def nonpython_To(
+def np_To(
     item_input:typing.Any,
     item_other:typing.Any):
 
     return item_other
 
 
-def nonpython_Unite(
+def np_Unite(
     item_input:typing.Any,
     function_1:typing.Callable[[typing.Any], typing.Any],
     function_2:typing.Callable[[typing.Any], typing.Any]):
@@ -27,7 +27,7 @@ def nonpython_Unite(
         function_1(item_input))
 
 
-def nonpython_If(
+def np_If(
     item_input:typing.Any,
     function_condition:typing.Callable[[typing.Any], bool],
     function_then:typing.Callable[[typing.Any], typing.Any],
@@ -39,7 +39,7 @@ def nonpython_If(
         return function_else(item_input)
 
 
-def nonpython_And(
+def np_And(
     bool_input:bool,
     bool_arg:bool):
 
@@ -47,7 +47,7 @@ def nonpython_And(
         and bool_arg
 
 
-def nonpython_Or(
+def np_Or(
     bool_input:bool,
     bool_arg:bool):
 
@@ -55,7 +55,7 @@ def nonpython_Or(
         or bool_arg
 
 
-def nonpython_Equals(
+def np_Equals(
     int_input:int,
     int_arg:int):
 
@@ -63,7 +63,7 @@ def nonpython_Equals(
         == int_arg
 
 
-def nonpython_SmallerThan(
+def np_SmallerThan(
     int_input:int,
     int_threshold:int):
 
@@ -71,7 +71,7 @@ def nonpython_SmallerThan(
         < int_threshold
 
 
-def nonpython_GreaterThan(
+def np_GreaterThan(
     int_input:int,
     int_threshold:int):
 
@@ -79,13 +79,13 @@ def nonpython_GreaterThan(
         > int_threshold
 
 
-def nonpython_ToText(
+def np_ToText(
     int_input:int):
 
     return str(int_input)
 
 
-def nonpython_Plus(
+def np_Plus(
     int_input:int,
     int_to_add:int):
 
@@ -93,7 +93,7 @@ def nonpython_Plus(
         + int_to_add
 
 
-def nonpython_Minus(
+def np_Minus(
     int_input:int,
     int_arg:int):
 
@@ -101,7 +101,7 @@ def nonpython_Minus(
         - int_arg
 
 
-def nonpython_DivideFloat(
+def np_DivideFloat(
     int_input:int,
     int_arg:int):
 
@@ -109,14 +109,14 @@ def nonpython_DivideFloat(
         / int_arg
 
 
-def nonpython_IsAlphabetic(
+def np_IsAlphabetic(
     text_input:str):
 
     return text_input \
         .isalpha()
 
 
-def nonpython_AddLeft(
+def np_AddLeft(
     text_input:str,
     text_to_add:str):
 
@@ -124,7 +124,7 @@ def nonpython_AddLeft(
         + text_input
 
 
-def nonpython_AddRight(
+def np_AddRight(
     text_input:str,
     text_to_append:str):
 
@@ -132,7 +132,7 @@ def nonpython_AddRight(
         + text_to_append
 
 
-def nonpython_Replace(
+def np_Replace(
     text_input:str,
     text_old:str,
     text_new:str):
@@ -143,35 +143,35 @@ def nonpython_Replace(
             text_new)
 
 
-def nonpython_Reversed(
+def np_Reversed(
     text_input:str):
 
     return text_input \
         [::-1]
 
 
-def nonpython_Lowercase(
+def np_Lowercase(
     text_input:str):
 
     return text_input \
         .lower()
 
 
-def nonpython_Uppercase(
+def np_Uppercase(
     text_input:str):
 
     return text_input \
         .upper()
 
 
-def nonpython_Titlecase(
+def np_Titlecase(
     text_input:str):
 
     return text_input \
         .title()
 
 
-def nonpython_Split(
+def np_Split(
     text_input:str,
     text_separator:str):
 
@@ -179,7 +179,7 @@ def nonpython_Split(
         .split(text_separator)
 
 
-def nonpython_WriteToConsoleAs(
+def np_WriteToConsoleAs(
     item_input:typing.Any,
     function:typing.Callable[[typing.Any], str]):
 
@@ -188,17 +188,17 @@ def nonpython_WriteToConsoleAs(
     return item_input
 
 
-def nonpython_WriteToConsole(
+def np_WriteToConsole(
     text_input:str):
 
-    nonpython_WriteToConsoleAs(
+    np_WriteToConsoleAs(
         item_input=text_input,
-        function=nonpython_Unchanged)
+        function=np_Unchanged)
 
     return text_input
 
 
-def nonpython_Map(
+def np_Map(
     list_items:typing.List,
     function:typing.Callable[[typing.Any], typing.Any]):
 
@@ -208,7 +208,7 @@ def nonpython_Map(
                 list_items))
 
 
-def nonpython_Filter(
+def np_Filter(
     list_items:typing.List,
     function:typing.Callable[[typing.Any], bool]):
 
@@ -218,7 +218,7 @@ def nonpython_Filter(
                 list_items))
 
 
-def nonpython_Join(
+def np_Join(
     list_texts_input:typing.List[str],
     text_join:str):
 
@@ -226,19 +226,19 @@ def nonpython_Join(
         .join(list_texts_input)
 
 
-def nonpython_Sum(
+def np_Sum(
     list_integers_input:typing.List[int]):
 
     return sum(list_integers_input)
 
 
-def nonpython_Length(
+def np_Length(
     list_input:typing.List):
 
     return len(list_input)
 
 
-def nonpython_AtIndex(
+def np_AtIndex(
     list_input:typing.List,
     index:int):
 

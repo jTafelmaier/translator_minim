@@ -30,7 +30,7 @@ def main():
 
     import documentation.out.example as example
 
-    example.nonpython_Main("example input")
+    example.np_Main("example input")
 
     return None
 

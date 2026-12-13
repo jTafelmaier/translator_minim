@@ -10,7 +10,7 @@ from src.auxiliary import m_shared
 
 
 
-TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "nonpython_"
+TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "np_"
 
 TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
     + "input"
