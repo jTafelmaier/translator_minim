@@ -31,6 +31,7 @@ class Definition_datastructure:
 
 class Definition_function:
 
+    KEY_TEXT_TYPE_FUNCTION = "type_function"
     KEY_TEXT_NAME_FUNCTION = "name_function"
     KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS = "arguments"
     KEY_ARRAY_DICTS_OPERATIONS = "operations"

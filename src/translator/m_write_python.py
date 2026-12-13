@@ -20,12 +20,32 @@ def get_text_python_definition(
         + "input"
 
     def get_text_type_python(
-        text_type_unify:str):
+        item_type_unify:typing.Union[str, typing.List]):
 
-        return {
-            "INTEGER": "int",
-            "TEXT": "str"} \
-            [text_type_unify]
+        def get_text_type_equivalence(
+            text_type_unify:str):
+
+            return {
+                "ANY": "typing.Any",
+                "BOOL": "bool",
+                "INTEGER": "int",
+                "DECIMAL": "float",
+                "TEXT": "str",
+                "LIST": "typing.List"} \
+                [text_type_unify]
+
+        if isinstance(item_type_unify, list):
+            return get_text_type_equivalence(item_type_unify[0]) \
+                + "[" \
+                + ", " \
+                    .join(
+                        map(
+                            get_text_type_equivalence,
+                            item_type_unify \
+                                [1:])) \
+                + "]"
+        else:
+            return get_text_type_equivalence(item_type_unify)
 
     def get_text_function_call(
         text_input:str,
@@ -213,11 +233,17 @@ def get_text_python_definition(
         text_name_function = dict_definition \
             [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
 
+        text_type_python = get_text_type_python(
+                dict_definition
+                    [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])
+
         text_body = ",\n" \
             .join(
-                [TEXT_INPUT + ":object"] \
-                    + 
-                    get_list_text_variable_definitions_parsed(
+                [
+                    TEXT_INPUT
+                        + ":"
+                        + text_type_python] \
+                    + get_list_text_variable_definitions_parsed(
                         dict_definition \
                             [m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS])) \
             + "):\n\n" \
@@ -255,6 +281,6 @@ def get_text_python_section(
 def get_text_python_file(
     list_dicts_definitions:typing.List[typing.Dict]):
 
-    return "\n\n\n\nimport dataclasses\n\nfrom built_in_functions.built_in_functions import *\n\n\n\n\n" \
+    return "\n\n\n\nimport dataclasses\nimport typing\n\nfrom built_in_functions.built_in_functions import *\n\n\n\n\n" \
         + get_text_python_section(list_dicts_definitions)
 

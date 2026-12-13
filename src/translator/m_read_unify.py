@@ -163,6 +163,9 @@ def get_list_data_parsed_ll(
                     [list_tokens[0]] \
                     (list_tokens[1:])
 
+            text_type_function = list_tokens_first \
+                [1]
+
             text_name_function = list_tokens_first \
                 [2]
 
@@ -197,6 +200,7 @@ def get_list_data_parsed_ll(
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,
+                m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION: text_type_function,
                 m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION: text_name_function,
                 m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS: list_lists_tokens_arguments,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS: list_dicts_parsed_operations,
