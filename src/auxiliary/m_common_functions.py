@@ -85,22 +85,6 @@ def get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(
                 get_iterator_reversed_texts_grouped_by_indentation()))
 
 
-def get_iterator_texts_grouped_by_and_remove_indentation(
-    text:str):
-
-    iterable_pairs_lines = enumerate(
-            text \
-                .split("\n"))
-
-    return map(
-            lambda list_pairs_lines: "\n"
-                .join(
-                    map(
-                        lambda pair: pair[-1],
-                        list_pairs_lines)),
-            get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(iterable_pairs_lines))
-
-
 def get_item_tokens(
     text:str):
 
