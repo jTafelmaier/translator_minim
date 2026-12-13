@@ -9,6 +9,30 @@ KEY_INDEX_LINE = "index_line"
 KEY_LIST_TOKENS = "list_tokens"
 
 
+def get_tuple_partitions_list(
+    list_items:typing.List,
+    function_separate:typing.Callable[[typing.Any], bool]):
+
+    list_partition = []
+
+    list_separator = []
+
+    iterator_texts = iter(list_items)
+
+    for item in iterator_texts:
+        if function_separate(item):
+            list_separator \
+                .append(item)
+            break
+        list_partition \
+            .append(item)
+
+    return (
+        list_partition,
+        list_separator,
+        list(iterator_texts))
+
+
 def get_text_indented_one_level(
     text:str):
 
@@ -213,28 +237,4 @@ def get_item_tokens(
                     enumerate(
                         text \
                             .split("\n")))))
-
-
-def get_tuple_partitions_list(
-    list_items:typing.List,
-    function_separate:typing.Callable[[typing.Any], bool]):
-
-    list_partition = []
-
-    list_separator = []
-
-    iterator_texts = iter(list_items)
-
-    for item in iterator_texts:
-        if function_separate(item):
-            list_separator \
-                .append(item)
-            break
-        list_partition \
-            .append(item)
-
-    return (
-        list_partition,
-        list_separator,
-        list(iterator_texts))
 
