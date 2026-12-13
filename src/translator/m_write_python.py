@@ -100,7 +100,7 @@ def get_text_python_definition(
                 + dict_expression \
                     [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY]
 
-        def get_text_lambda():
+        def get_text_function_reference():
 
             return "lambda " \
                 + TEXT_VAR_LAMBDA \
@@ -113,9 +113,9 @@ def get_text_python_definition(
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
-            m_shared.KEY_CATEGORY_FUNCTION: get_text_lambda,
-            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_lambda,
-            m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_lambda} \
+            m_shared.KEY_CATEGORY_FUNCTION: get_text_function_reference,
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_function_reference,
+            m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_function_reference} \
             [dict_expression \
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
