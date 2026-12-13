@@ -86,8 +86,7 @@ def get_text_python_definition(
 
         def get_text_datastructure_constructor():
 
-            return "(lambda var_constructor: " \
-                + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                 + text_name_function \
                 + "(\n" \
                 + m_common_functions.get_text_indented_one_level(
@@ -95,14 +94,10 @@ def get_text_python_definition(
                         .join(
                             map(
                                 lambda dict_argument: get_text_function_call(
-                                    text_input="var_constructor",
+                                    text_input=text_input,
                                     dict_function=dict_argument),
                                 list_dicts_arguments)) \
-                    + ")) \\\n" \
-                    + m_common_functions.get_text_indented_one_level(
-                        "(" \
-                            + text_input \
-                            + ")"))
+                    + ")\n")
 
         return {
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
