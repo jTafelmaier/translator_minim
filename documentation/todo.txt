@@ -3,9 +3,6 @@
 
 
 Translator features, in order:
-- importing other files
-- EXPORT / HIDE distinction for definitions
-- built in .unify file (auto-generated)?
 - type inference checking for literals
 - type inference checking for expressions using built in functions
 - type inference checking for user-defined functions
@@ -13,6 +10,8 @@ Translator features, in order:
 - function signature constraints: specify that multiple arguments must have the same type
 - pure - modifying function differentiation (language feature or inferred?)
 - floats, lists, tuples, sets etc.
+- perhaps: built in .unify file (auto-generated)?
+- perhaps: EXPORT / HIDE distinction for definitions
 - perhaps: enums (for class attribute access?)
 - perhaps: namespaces (maybe modules suffice)
 - perhaps: referencing / utilities for function signatures?
