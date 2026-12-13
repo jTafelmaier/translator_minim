@@ -38,17 +38,12 @@ def get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(
 
         list_pairs_lines_block = []
 
-        bool_in_block = False
-
         for pair_line in iterator_reversed_pairs_lines:
 
             index_line, \
             text_line = pair_line
 
-            # TODO refactor
             if text_line.startswith("    "):
-                bool_in_block = True
-
                 list_pairs_lines_block \
                     .append((
                         index_line,
@@ -58,12 +53,8 @@ def get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(
                 list_pairs_lines_block \
                     .append(pair_line)
 
-                if text_line != "":
-                    bool_in_block = False
-
-                if not bool_in_block:
-                    yield list(reversed(list_pairs_lines_block))
-                    list_pairs_lines_block = []
+                yield list(reversed(list_pairs_lines_block))
+                list_pairs_lines_block = []
 
     return reversed(
             list(
@@ -196,7 +187,7 @@ def get_item_tokens(
     def get_list_or_dict_tokens_section(
         list_pairs_lines:typing.List[typing.Tuple[int, str]]):
 
-        # TODO when list_pairs_lines is empty
+        # TODO when list_pairs_lines is empty?
 
         if len(list_pairs_lines) == 1:
 
@@ -217,9 +208,11 @@ def get_item_tokens(
 
     return get_list_or_dict_tokens_section(
             list(
-                enumerate(
-                    text \
-                        .split("\n"))))
+                filter(
+                    lambda pair_line: pair_line[-1] != "",
+                    enumerate(
+                        text \
+                            .split("\n")))))
 
 
 def get_tuple_partitions_list(
@@ -240,7 +233,6 @@ def get_tuple_partitions_list(
         list_partition \
             .append(item)
 
-    # TODO test further
     return (
         list_partition,
         list_separator,

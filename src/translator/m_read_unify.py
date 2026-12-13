@@ -22,17 +22,6 @@ def get_list_data_parsed_ll(
     def get_dict_parsed_definition(
         item_definition:typing.Union[typing.Dict, typing.List]):
 
-        def is_empty_block(
-            item_block:typing.Union[typing.Dict, typing.List]):
-
-            if isinstance(item_block, list):
-                return False
-            else:
-                return len(
-                    item_block \
-                        [m_common_functions.KEY_LIST_TOKENS]) \
-                    == 0
-
         def get_dict_parsed_import():
 
             text_name_module = item_definition \
@@ -154,6 +143,18 @@ def get_list_data_parsed_ll(
 
         def get_dict_definition_function():
 
+            def is_not_operation(
+                item_block:typing.Union[typing.Dict, typing.List]):
+
+                if not isinstance(item_block, list):
+                    return False
+
+                return item_block \
+                    [0] \
+                    [m_common_functions.KEY_LIST_TOKENS] \
+                    [0] \
+                    != "|"
+
             def get_dict_parsed_operation(
                 list_tokens:typing.List):
 
@@ -169,19 +170,19 @@ def get_list_data_parsed_ll(
             text_name_function = list_tokens_first \
                 [2]
 
-            list_dicts_beginning, \
-            _, \
-            list_items_inner_definitions = m_common_functions.get_tuple_partitions_list(
+            list_dicts_operations, \
+            list_first_inner_definition, \
+            list_items_other_inner_definitions = m_common_functions.get_tuple_partitions_list(
                     list_items=list_definition \
                         [1:],
-                    function_separate=is_empty_block)
+                    function_separate=is_not_operation)
 
             list_lists_tokens_arguments = []
             list_lists_tokens_operations = []
 
             # TODO refactor
-            for dict_token in list_dicts_beginning:
-                list_tokens = dict_token \
+            for dict_operation in list_dicts_operations:
+                list_tokens = dict_operation \
                     [m_common_functions.KEY_LIST_TOKENS]
 
                 (list_lists_tokens_arguments if list_tokens[0] == "-" else list_lists_tokens_operations) \
@@ -195,8 +196,8 @@ def get_list_data_parsed_ll(
             list_dicts_parsed_inner_definitions = list(
                     map(
                         get_dict_parsed_definition,
-                        list_items_inner_definitions \
-                            [::2]))
+                        list_first_inner_definition
+                        + list_items_other_inner_definitions))
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,
