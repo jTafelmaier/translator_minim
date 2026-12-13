@@ -33,6 +33,24 @@ def get_tuple_partitions_list(
         list(iterator_texts))
 
 
+def get_iterator_lists_split(
+    list_input:typing.List,
+    function_start_new_list:typing.Callable[[typing.Any], bool]):
+
+    list_partition = []
+
+    for item in list_input:
+
+        if function_start_new_list(item):
+            yield list_partition
+            list_partition = []
+
+        list_partition \
+            .append(item)
+
+    yield list_partition
+
+
 def get_text_indented_one_level(
     text:str):
 
@@ -51,38 +69,6 @@ def get_text_indented_one_level(
                 get_text_line_indented,
                 text \
                     .split("\n")))
-
-
-def get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(
-    iterable_pairs_lines:typing.Iterable[typing.Tuple[int, str]]):
-
-    def get_iterator_reversed_texts_grouped_by_indentation():
-
-        iterator_reversed_pairs_lines = reversed(list(iterable_pairs_lines))
-
-        list_pairs_lines_block = []
-
-        for pair_line in iterator_reversed_pairs_lines:
-
-            index_line, \
-            text_line = pair_line
-
-            if text_line.startswith("    "):
-                list_pairs_lines_block \
-                    .append((
-                        index_line,
-                        text_line \
-                            [4:]))
-            else:
-                list_pairs_lines_block \
-                    .append(pair_line)
-
-                yield list(reversed(list_pairs_lines_block))
-                list_pairs_lines_block = []
-
-    return reversed(
-            list(
-                get_iterator_reversed_texts_grouped_by_indentation()))
 
 
 def get_item_tokens(
@@ -195,6 +181,18 @@ def get_item_tokens(
     def get_list_or_dict_tokens_section(
         list_pairs_lines:typing.List[typing.Tuple[int, str]]):
 
+        def get_list_or_dict_tokens_section_remove_indentation(
+            list_partition:typing.List):
+
+            return get_list_or_dict_tokens_section(
+                    [list_partition[0]] \
+                        + list(
+                            map(
+                                lambda pair_line: (
+                                    pair_line[0],
+                                    pair_line[1][4:]),
+                                list_partition[1:])))
+
         # TODO when list_pairs_lines is empty?
 
         if len(list_pairs_lines) == 1:
@@ -211,8 +209,12 @@ def get_item_tokens(
 
         return list(
                 map(
-                    get_list_or_dict_tokens_section,
-                    get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(list_pairs_lines)))
+                    get_list_or_dict_tokens_section_remove_indentation,
+                    list(
+                        get_iterator_lists_split(
+                            list_pairs_lines,
+                            lambda pair_line: not pair_line[-1].startswith("    ")))
+                        [1:]))
 
     return get_list_or_dict_tokens_section(
             list(
