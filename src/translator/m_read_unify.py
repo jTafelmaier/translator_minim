@@ -172,7 +172,7 @@ def get_list_data_parsed_ll(
 
             list_dicts_operations, \
             list_first_inner_definition, \
-            list_items_other_inner_definitions = m_common_functions.get_tuple_partitions_list(
+            list_items_other_inner_definitions = m_common_functions.get_tuple_lists_partition(
                     list_items=list_definition \
                         [1:],
                     function_separate=is_not_operation)

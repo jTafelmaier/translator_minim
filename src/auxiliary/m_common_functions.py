@@ -9,7 +9,7 @@ KEY_INDEX_LINE = "index_line"
 KEY_LIST_TOKENS = "list_tokens"
 
 
-def get_tuple_partitions_list(
+def get_tuple_lists_partition(
     list_items:typing.List,
     function_separate:typing.Callable[[typing.Any], bool]):
 
