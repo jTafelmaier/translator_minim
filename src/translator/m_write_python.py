@@ -132,7 +132,7 @@ def get_text_python_definition(
                         text_input=TEXT_VAR_FUNCTION_REFERENCE,
                         dict_function=dict_expression)
 
-        # TODO perhaps refactor: separate "get_text_function"
+        # TODO perhaps refactor: separate "get_text_function_reference"
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,

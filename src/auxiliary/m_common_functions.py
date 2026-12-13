@@ -38,7 +38,6 @@ def get_iterator_lists_pairs_lines_grouped_by_and_remove_indentation(
 
         list_pairs_lines_block = []
 
-        # TODO test further
         bool_in_block = False
 
         for pair_line in iterator_reversed_pairs_lines:
