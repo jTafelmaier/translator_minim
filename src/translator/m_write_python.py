@@ -10,16 +10,14 @@ from src.auxiliary import m_shared
 
 
 
-TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "np_"
-
-TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-    + "input"
-
-TEXT_VAR_LAMBDA = "x"
 
 
 def get_text_python_definition(
     dict_definition:typing.Dict):
+
+    TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "np_"
+    TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+        + "input"
 
     def get_text_function_call(
         text_input:str,
@@ -102,11 +100,13 @@ def get_text_python_definition(
 
         def get_text_function_reference():
 
+            TEXT_VAR_FUNCTION_REFERENCE = "x"
+
             return "lambda " \
-                + TEXT_VAR_LAMBDA \
+                + TEXT_VAR_FUNCTION_REFERENCE \
                 + ": " \
                 + get_text_function_call(
-                        text_input=TEXT_VAR_LAMBDA,
+                        text_input=TEXT_VAR_FUNCTION_REFERENCE,
                         dict_function=dict_expression)
 
         # TODO perhaps refactor: separate "get_text_function"
