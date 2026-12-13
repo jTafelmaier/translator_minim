@@ -19,6 +19,14 @@ def get_text_python_definition(
     TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
         + "input"
 
+    def get_text_type_python(
+        text_type_unify:str):
+
+        return {
+            "INTEGER": "int",
+            "TEXT": "str"} \
+            [text_type_unify]
+
     def get_text_function_call(
         text_input:str,
         dict_function:typing.Dict):
@@ -167,10 +175,7 @@ def get_text_python_definition(
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                 + text_name_member \
                 + ":" \
-                + {
-                    "INTEGER": "int",
-                    "TEXT": "str"} \
-                    [text_type_in]
+                + get_text_type_python(text_type_in)
 
         return list(
                 map(
