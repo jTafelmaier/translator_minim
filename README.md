@@ -2,6 +2,20 @@
 
 ## MINIM - programming language
 
+##### Minimal syntax
+- unified syntax style for all types of operations
+- few brackets and other special characters
+- execution order is reading order
+
+##### Safety
+- features to minimize unintended state interactions
+- static typing
+
+##### Performance
+- potential of automatic lazy execution
+- potential of extensive automatic parallelization
+
+
 <table>
 <tr>
 <td>Python</td>
@@ -44,20 +58,6 @@ var | Filter [GreaterThan 10]
 </td>
 </tr>
 </table>
-
-##### Minimal syntax
-- unified syntax style for all types of operations
-- few brackets and other special characters
-- execution order is reading order
-
-##### Safety
-- features to minimize unintended state interactions
-- static typing
-
-##### Performance
-- potential of automatic lazy execution
-- potential of extensive automatic parallelization
-
 
 #### Function example:
 ```csharp
