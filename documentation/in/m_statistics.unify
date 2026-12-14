@@ -7,10 +7,10 @@ DATA STATISTICS
     - INTEGER average
 
 
-START LIST[INTEGER] GetStatistics
+WHERE LIST[INTEGER] GetStatistics
     | STATISTICS Length GetAverage
 
-    START LIST[INTEGER] GetAverage
+    WHERE LIST[INTEGER] GetAverage
         | Length
         + countItems
         | To input

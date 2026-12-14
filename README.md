@@ -30,7 +30,7 @@
 
 #### Example:
 ```
-START ANY Main
+WHERE ANY Main
     | To "$20, $40, $10, $40, "
     | Replace "$" ""
     | Split ", "
@@ -41,7 +41,7 @@ START ANY Main
     | ToText
     | WriteToConsoleAs [Wrap "Average price: " "$"]
 
-    START TEXT IsNotEmpty
+    WHERE TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
@@ -51,10 +51,10 @@ DATA STATISTICS
     - INTEGER average
 
 
-START LIST[INTEGER] GetStatistics
+WHERE LIST[INTEGER] GetStatistics
     | STATISTICS Length GetAverage
 
-    START LIST[INTEGER] GetAverage
+    WHERE LIST[INTEGER] GetAverage
         | Length
         + countItems
         | To input

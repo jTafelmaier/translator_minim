@@ -7,7 +7,7 @@ IMPORT m_statistics
 
 
 
-START ANY Main
+WHERE ANY Main
     | To "$20, $40, $10, $40, "
     | Replace "$" ""
     | Split ", "
@@ -18,7 +18,7 @@ START ANY Main
     | ToText
     | WriteToConsoleAs [Wrap "Average price: " "$"]
 
-    START TEXT IsNotEmpty
+    WHERE TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
