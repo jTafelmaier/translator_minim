@@ -85,6 +85,12 @@ def np_ToText(
     return str(int_input)
 
 
+def np_ToInteger(
+    text_input:str):
+
+    return int(text_input)
+
+
 def np_Plus(
     int_input:int,
     int_to_add:int):
@@ -130,6 +136,16 @@ def np_AddRight(
 
     return text_input \
         + text_to_append
+
+
+def np_Wrap(
+    text_input:str,
+    text_left:str,
+    text_right:str):
+
+    return text_left \
+        + text_input \
+        + text_right
 
 
 def np_Replace(

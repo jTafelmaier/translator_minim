@@ -31,22 +31,35 @@
 #### Example:
 ```
 START ANY Main
-    | To "Test, Hello, World, "
+    | To "$20, $40, $10, $40, "
+    | Replace "$" ""
     | Split ", "
     | Filter IsNotEmpty
-    | Map Length
-    | GetAverage
-    | WriteToConsole
+    | Map ToInteger
+    | GetStatistics
+    | .average
+    | ToText
+    | WriteToConsoleAs [Wrap "Average price: " "$"]
 
     START TEXT IsNotEmpty
         | Length
         | GreaterThan 0
 
-START LIST[INTEGER] GetAverage
-    | Length
-    + countItems
-    | To input
-    | Sum
-    | DivideFloat countItems
+
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
+
+
+START LIST[INTEGER] GetStatistics
+    | STATISTICS Length GetAverage
+
+    START LIST[INTEGER] GetAverage
+        | Length
+        + countItems
+        | To input
+        | Sum
+        | DivideFloat countItems
+
 ```
 

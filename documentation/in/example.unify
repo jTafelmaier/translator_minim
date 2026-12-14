@@ -8,13 +8,15 @@ IMPORT m_statistics
 
 
 START ANY Main
-    | To "Test, Hello, World, "
+    | To "$20, $40, $10, $40, "
+    | Replace "$" ""
     | Split ", "
     | Filter IsNotEmpty
-    | Map Length
+    | Map ToInteger
     | GetStatistics
     | .average
-    | WriteToConsole
+    | ToText
+    | WriteToConsoleAs [Wrap "Average price: " "$"]
 
     START TEXT IsNotEmpty
         | Length
