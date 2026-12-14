@@ -1,16 +1,14 @@
 
 
-## UNIFY
+## MINIM
 
 
 #### A programming language with:
-- unified syntax: left to right, top to bottom. Few brackets.
-- simplicity / intuitive readability
+- minimal, unified syntax. few brackets and other special characters
 - safety features, static typing
 - potential of extensive automatic parallelization
 
 
-#### Unified syntax:
 ```
   PYTHON                              UNIFY equivalent
 -----------------------------------------------------------------------
@@ -28,7 +26,7 @@
 ```
 
 
-#### Example:
+#### Program example:
 ```
 WHERE ANY Main
     | To "$20, $40, $10, $40, "
