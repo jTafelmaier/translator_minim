@@ -24,7 +24,7 @@
   X[0] = 42                           X | OverwriteAt 0 42
   del X[0]                            X | DeleteAt 0
   [x**2 for x in X]                   X | Map Square
-  [x for x in X if x > 10]            X | Filter (GreaterThan 10)
+  [x for x in X if x > 10]            X | Filter [GreaterThan 10]
 ```
 
 
