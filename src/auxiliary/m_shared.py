@@ -58,3 +58,7 @@ class Literal:
 
     KEY_TEXT_VALUE = "value"
 
+
+class LanguageViolation(Exception):
+    pass
+

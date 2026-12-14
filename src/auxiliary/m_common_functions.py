@@ -2,6 +2,8 @@
 
 import typing
 
+from src.auxiliary import m_shared
+
 
 
 
@@ -104,7 +106,6 @@ def get_item_tokens(
 
                 if not bool_in_string:
                     if character == "#":
-                        # TODO test
                         break
                     elif character == "[":
                         if int_level_grouping == 0:
@@ -113,14 +114,14 @@ def get_item_tokens(
                         int_level_grouping = int_level_grouping + 1
                     elif character == "]":
                         if int_level_grouping == 0:
-                            raise Exception("Too many closing brackets")
+                            raise m_shared.LanguageViolation("Too many closing brackets")
                         if int_level_grouping == 1:
                             bool_bracket_end = True
 
                         int_level_grouping = int_level_grouping - 1
                     elif character == " ":
                         if character_last == " ":
-                            raise Exception(
+                            raise m_shared.LanguageViolation(
                                     "Line " \
                                         + str(index_line) \
                                         + ": Two consecutive whitespaces are not allowed.")
@@ -164,7 +165,7 @@ def get_item_tokens(
                 character_last = character
 
             if bool_in_string:
-                raise Exception(
+                raise m_shared.LanguageViolation(
                         "Line " \
                             + str(index_line) \
                             + ": String not terminated.")
@@ -174,7 +175,7 @@ def get_item_tokens(
                     .join(list_characters_current)
 
             if int_level_grouping > 0:
-                raise Exception("Unclosed brackets.")
+                raise m_shared.LanguageViolation("Unclosed brackets.")
 
         return list(get_iterator_tokens(text_line))
 

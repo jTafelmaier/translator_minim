@@ -105,7 +105,7 @@ def get_list_data_parsed_ll(
             elif list_tokens[0] == KEYWORD_IMPORT:
                 return get_dict_parsed_import()
             else:
-                raise Exception("Error: one-line definition that is not an import: line " 
+                raise m_shared.LanguageViolation("Error: one-line definition that is not an import: line " 
                     + str(
                         item_definition
                             [m_common_functions.KEY_INDEX_LINE]
