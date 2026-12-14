@@ -10,7 +10,7 @@
 
 
 ```
-  PYTHON                              UNIFY equivalent
+  PYTHON                              minim equivalent
 -----------------------------------------------------------------------
   not X                               X | Not
   X + 2                               X | Add 2

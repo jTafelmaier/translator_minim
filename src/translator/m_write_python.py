@@ -20,10 +20,10 @@ def get_text_python_definition(
         + "input"
 
     def get_text_type_python(
-        item_type_unify:typing.Union[str, typing.List]):
+        item_type_minim:typing.Union[str, typing.List]):
 
         def get_text_type_equivalence(
-            text_type_unify:str):
+            text_type_minim:str):
 
             return {
                 "ANY": "typing.Any",
@@ -32,20 +32,20 @@ def get_text_python_definition(
                 "DECIMAL": "float",
                 "TEXT": "str",
                 "LIST": "typing.List"} \
-                [text_type_unify]
+                [text_type_minim]
 
-        if isinstance(item_type_unify, list):
-            return get_text_type_equivalence(item_type_unify[0]) \
+        if isinstance(item_type_minim, list):
+            return get_text_type_equivalence(item_type_minim[0]) \
                 + "[" \
                 + ", " \
                     .join(
                         map(
                             get_text_type_equivalence,
-                            item_type_unify \
+                            item_type_minim \
                                 [1:])) \
                 + "]"
         else:
-            return get_text_type_equivalence(item_type_unify)
+            return get_text_type_equivalence(item_type_minim)
 
     def get_text_function_call(
         text_input:str,

@@ -3,7 +3,7 @@
 import os
 
 from src.auxiliary import m_shared
-from src.translator import m_translator_unify_to_python
+from src.translator import m_translator_minim_to_python
 
 
 
@@ -19,14 +19,14 @@ def main():
 
         path_in = PATH_DIRECTORY_IN \
             + name_file \
-            + ".unify"
+            + ".minim"
 
         with open(path_in, "r", encoding="utf-8") as file_ll:
             text_ll = file_ll \
                 .read()
 
         try:
-            text_python_main = m_translator_unify_to_python.get_text_python(text_ll)
+            text_python_main = m_translator_minim_to_python.get_text_python(text_ll)
         except m_shared.LanguageViolation as language_violation:
             print("file \"" + path_in + "\", " + str(language_violation))
             return
