@@ -85,34 +85,27 @@ def get_item_tokens(
         def get_iterator_tokens(
             text:str):
 
+            list_characters_section = []
             int_level_grouping = 0
-
             bool_in_string = False
-
-            character_last = "\n"
-
-            list_characters_current = []
+            c_last = "\n"
 
             # TODO refactor
-            for character in text:
-
+            for c in text:
                 bool_whitespace_token = False
-
                 bool_termination_token = False
-
                 bool_bracket_start = False
-
                 bool_bracket_end = False
 
                 if not bool_in_string:
-                    if character == "#":
+                    if c == "#":
                         break
-                    elif character == "[":
+                    elif c == "[":
                         if int_level_grouping == 0:
                             bool_bracket_start = True
 
                         int_level_grouping = int_level_grouping + 1
-                    elif character == "]":
+                    elif c == "]":
                         if int_level_grouping == 0:
                             raise m_shared.LanguageViolation(
                                     index_line=index_line,
@@ -121,58 +114,58 @@ def get_item_tokens(
                             bool_bracket_end = True
 
                         int_level_grouping = int_level_grouping - 1
-                    elif character == " ":
-                        if character_last == " ":
+                    elif c == " ":
+                        if c_last == " ":
                             raise m_shared.LanguageViolation(
                                     index_line=index_line,
                                     text="Two consecutive whitespaces are not allowed.")
                         bool_whitespace_token = True
 
-                if character == "\"" and character_last != "\\":
+                if c == "\"" and c_last != "\\":
                     bool_in_string = not bool_in_string
                     if not bool_in_string:
                         bool_termination_token = True
 
                 if bool_bracket_start:
-                    list_characters_current \
+                    list_characters_section \
                         .append(" ")
 
                 elif bool_bracket_end:
                     yield list(get_iterator_tokens(
                             "" \
-                                .join(list_characters_current)))
+                                .join(list_characters_section)))
 
-                    list_characters_current = []
+                    list_characters_section = []
 
                 elif int_level_grouping == 0 and (bool_termination_token or bool_whitespace_token):
 
                     # TODO refactor
                     if bool_termination_token:
-                        list_characters_current \
-                            .append(character)
+                        list_characters_section \
+                            .append(c)
 
                     text_current = "" \
-                        .join(list_characters_current)
+                        .join(list_characters_section)
 
-                    list_characters_current = []
+                    list_characters_section = []
 
                     if text_current != "":
                         yield text_current
 
                 else:
-                    list_characters_current \
-                        .append(character)
+                    list_characters_section \
+                        .append(c)
 
-                character_last = character
+                c_last = c
 
             if bool_in_string:
                 raise m_shared.LanguageViolation(
                         index_line=index_line,
                         text="String not terminated.")
 
-            if len(list_characters_current) > 0:
+            if len(list_characters_section) > 0:
                 yield "" \
-                    .join(list_characters_current)
+                    .join(list_characters_section)
 
             if int_level_grouping > 0:
                 raise m_shared.LanguageViolation(
