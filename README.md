@@ -1,20 +1,13 @@
 
 
-## MINIM - programming language
+## MINIM
 
-##### Minimal syntax
-- unified syntax style for all types of operations
+#### A programming language with:
+- unified syntax style for all types of functions; execution order is reading order
 - few brackets and other special characters
-- execution order is reading order
-
-##### Safety
-- features to minimize unintended state interactions
+- safety features to minimize unintended state interactions
 - static typing
-
-##### Performance
-- potential of automatic lazy execution
 - potential of extensive automatic parallelization
-
 
 <table>
 <tr>
