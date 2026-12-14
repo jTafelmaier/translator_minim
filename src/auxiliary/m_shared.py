@@ -60,5 +60,23 @@ class Literal:
 
 
 class LanguageViolation(Exception):
-    pass
+
+    def __init__(
+        self,
+        index_line:int,
+        text:str):
+
+        self.index_line = index_line
+        self.text = text
+
+        super().__init__()
+
+    def __str__(self):
+
+        return "line " \
+            + str(
+                self.index_line
+                    + 1) \
+            + ": " \
+            + self.text
 

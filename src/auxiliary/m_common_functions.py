@@ -114,7 +114,9 @@ def get_item_tokens(
                         int_level_grouping = int_level_grouping + 1
                     elif character == "]":
                         if int_level_grouping == 0:
-                            raise m_shared.LanguageViolation("Too many closing brackets")
+                            raise m_shared.LanguageViolation(
+                                    index_line=index_line,
+                                    text="Too many closing brackets")
                         if int_level_grouping == 1:
                             bool_bracket_end = True
 
@@ -122,9 +124,8 @@ def get_item_tokens(
                     elif character == " ":
                         if character_last == " ":
                             raise m_shared.LanguageViolation(
-                                    "Line " \
-                                        + str(index_line) \
-                                        + ": Two consecutive whitespaces are not allowed.")
+                                    index_line=index_line,
+                                    text="Two consecutive whitespaces are not allowed.")
                         bool_whitespace_token = True
 
                 if character == "\"" and character_last != "\\":
@@ -166,16 +167,17 @@ def get_item_tokens(
 
             if bool_in_string:
                 raise m_shared.LanguageViolation(
-                        "Line " \
-                            + str(index_line) \
-                            + ": String not terminated.")
+                        index_line=index_line,
+                        text="String not terminated.")
 
             if len(list_characters_current) > 0:
                 yield "" \
                     .join(list_characters_current)
 
             if int_level_grouping > 0:
-                raise m_shared.LanguageViolation("Unclosed brackets.")
+                raise m_shared.LanguageViolation(
+                        index_line=index_line,
+                        text="Unclosed brackets.")
 
         return list(get_iterator_tokens(text_line))
 
