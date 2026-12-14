@@ -4,17 +4,8 @@
 
 ##### Minimal syntax
 - unified syntax style for all types of operations
-- execution order is reading order
 - few brackets and other special characters
-
-##### Safety
-- features to minimize unintended state interactions
-- static typing
-
-##### Performance
-- potential of automatic lazy execution
-- potential of extensive automatic parallelization
-
+- execution order is reading order
 
 <table>
 <tr>
@@ -76,4 +67,12 @@ WHERE ANY Main
         | Length
         | GreaterThan 0
 ```
+
+##### Safety
+- features to minimize unintended state interactions
+- static typing
+
+##### Performance
+- potential of automatic lazy execution
+- potential of extensive automatic parallelization
 
