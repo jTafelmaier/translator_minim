@@ -4,8 +4,9 @@
 
 
 #### A programming language with:
-- minimal, unified syntax. few brackets and other special characters
-- safety features, static typing
+- minimal and unified syntax, few brackets and other special characters.
+- safety features
+- static typing
 - potential of extensive automatic parallelization
 
 ```python
