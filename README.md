@@ -53,7 +53,7 @@ var | Filter [GreaterThan 10]
 </tr>
 </table>
 
-#### Program example:
+#### Function example:
 ```csharp
 WHERE ANY Main
     | To "$20, $40, $10, $40, "
