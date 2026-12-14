@@ -9,24 +9,52 @@
 - static typing
 - potential of extensive automatic parallelization
 
+
+<table>
+<tr>
+<th>Python</th>
+<th>MINIM equivalent</th>
+</tr>
+<tr>
+<td>
+    
 ```python
-PYTHON                                MINIM equivalent
------------------------------------------------------------------------
-not var                               var | Not
-var + 2                               var | Add 2
-f1(var) if c(var) else f2(var)        var | If c f1 f2
-Function(var)                         var | Function
-var.Method()                          var | Method
-var[0]                                var | AtIndex 0
-var[1:]                               var | Slice 1
-var[0] = 42                           var | OverwriteAt 0 42
-del var[0]                            var | DeleteAt 0
-[x**2 for x in var]                   var | Map Square
-[x for x in var if x > 10]            var | Filter [GreaterThan 10]
+not var
+var + 2
+f1(var) if c(var) else f2(var)
+Function(var)
+var.Method()
+var[0]
+var[1:]
+var[0] = 42
+del var[0]
+[x**2 for x in var]
+[x for x in var if x > 10]
 ```
 
+</td>
+<td>
+
+```csharp
+var | Not
+var | Add 2
+var | If c f1 f2
+var | Function
+var | Method
+var | AtIndex 0
+var | Slice 1
+var | OverwriteAt 0 42
+var | DeleteAt 0
+var | Map Square
+var | Filter [GreaterThan 10]
+```
+
+</td>
+</tr>
+</table>
+
 #### Program example:
-```python
+```csharp
 WHERE ANY Main
     | To "$20, $40, $10, $40, "
     | Replace "$" ""
