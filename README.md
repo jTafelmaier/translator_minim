@@ -12,8 +12,8 @@
 
 <table>
 <tr>
-<th>Python</th>
-<th>MINIM equivalent</th>
+<td>Python</td>
+<td>MINIM equivalent</td>
 </tr>
 <tr>
 <td>
