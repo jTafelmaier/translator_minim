@@ -65,7 +65,7 @@ WHERE ANY Main
     | GetStatistics
     | .average
     | ToText
-    | WriteToConsoleAs [Wrap "Average price: " "$"]
+    | WriteToConsoleAs [Wrap "Average price: " "€"]
 
     WHERE TEXT IsNotEmpty
         | Length
