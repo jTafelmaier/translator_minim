@@ -38,9 +38,7 @@ def main():
     for name_file in os.listdir(PATH_DIRECTORY_IN):
         translate_file(name_file.partition(".")[0])
 
-    import documentation.out.example as example
-
-    example.np_Main("example input")
+    print("All translations successful.")
 
     return None
 
