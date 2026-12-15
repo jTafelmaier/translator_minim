@@ -1,6 +1,7 @@
 
 
 import typing
+import itertools
 
 from src.auxiliary import m_shared
 
@@ -82,97 +83,100 @@ def get_item_tokens(
         index_line, \
         text_line = pair_line
 
-        def get_iterator_tokens(
-            text:str):
+        def get_iterator_process_texts_and_comments(
+            text):
 
-            list_characters_section = []
-            int_level_grouping = 0
-            bool_in_string = False
-            c_last = "\n"
+            list_section = []
+            bool_in_text = False
+            c_last = ""
 
-            # TODO refactor
             for c in text:
-                bool_whitespace_token = False
-                bool_termination_token = False
-                bool_bracket_start = False
-                bool_bracket_end = False
-
-                if not bool_in_string:
-                    if c == "#":
-                        break
-                    elif c == "[":
-                        if int_level_grouping == 0:
-                            bool_bracket_start = True
-
-                        int_level_grouping = int_level_grouping + 1
-                    elif c == "]":
-                        if int_level_grouping == 0:
-                            raise m_shared.LanguageViolation(
-                                    index_line=index_line,
-                                    text="Too many closing brackets")
-                        if int_level_grouping == 1:
-                            bool_bracket_end = True
-
-                        int_level_grouping = int_level_grouping - 1
-                    elif c == " ":
-                        if c_last == " ":
-                            raise m_shared.LanguageViolation(
-                                    index_line=index_line,
-                                    text="Two consecutive whitespaces are not allowed.")
-                        bool_whitespace_token = True
-
+                # TODO refactor: try to separate comment processing
+                if not bool_in_text and c == "#":
+                    break
                 if c == "\"" and c_last != "\\":
-                    bool_in_string = not bool_in_string
-                    if not bool_in_string:
-                        bool_termination_token = True
-
-                if bool_bracket_start:
-                    list_characters_section \
-                        .append(" ")
-
-                elif bool_bracket_end:
-                    yield list(get_iterator_tokens(
-                            "" \
-                                .join(list_characters_section)))
-
-                    list_characters_section = []
-
-                elif int_level_grouping == 0 and (bool_termination_token or bool_whitespace_token):
-
-                    # TODO refactor
-                    if bool_termination_token:
-                        list_characters_section \
-                            .append(c)
-
-                    text_current = "" \
-                        .join(list_characters_section)
-
-                    list_characters_section = []
-
-                    if text_current != "":
-                        yield text_current
-
+                    bool_in_text = not bool_in_text
+                    if not bool_in_text:
+                        yield ("\"" + "".join(list_section) + "\"", )
+                        list_section = []
                 else:
-                    list_characters_section \
-                        .append(c)
-
+                    if bool_in_text:
+                        list_section \
+                            .append(c)
+                    else:
+                        yield c
                 c_last = c
 
-            if bool_in_string:
+            if bool_in_text:
                 raise m_shared.LanguageViolation(
                         index_line=index_line,
                         text="String not terminated.")
 
-            if len(list_characters_section) > 0:
-                yield "" \
-                    .join(list_characters_section)
+        def get_iterator_tokens(
+            list_tokens:typing.List[typing.Union[str, typing.Tuple[str]]]):
+
+            list_tokens_section = []
+            int_level_grouping = 0
+            token_last = ""
+
+            # TODO test further
+            # TODO refactor: try to separate bracket processing
+            for item_token in list_tokens + [" "]:
+                bool_bracket_start = False
+                bool_bracket_end = False
+                bool_termination_token = False
+
+                if item_token == "[":
+                    if int_level_grouping == 0:
+                        bool_bracket_start = True
+
+                    int_level_grouping = int_level_grouping + 1
+                elif item_token == "]":
+                    if int_level_grouping == 0:
+                        raise m_shared.LanguageViolation(
+                                index_line=index_line,
+                                text="Too many closing brackets")
+                    if int_level_grouping == 1:
+                        bool_bracket_end = True
+
+                    int_level_grouping = int_level_grouping - 1
+                elif item_token == " ":
+                    if token_last == " ":
+                        raise m_shared.LanguageViolation(
+                                index_line=index_line,
+                                text="Two consecutive whitespaces are not allowed.")
+                    if int_level_grouping == 0:
+                        bool_termination_token = True
+
+                # TODO revisit
+                if bool_bracket_start:
+                    list_tokens_section \
+                        .append(" ")
+                elif bool_bracket_end:
+                    yield list(get_iterator_tokens(list_tokens_section))
+                    list_tokens_section = []
+                elif bool_termination_token:
+                    if len(list_tokens_section) > 0:
+                        if isinstance(list_tokens_section[0], tuple):
+                            yield list_tokens_section \
+                                [0] \
+                                [0]
+                        else:
+                            yield "" \
+                                .join(list_tokens_section)
+                    list_tokens_section = []
+                else:
+                    list_tokens_section \
+                        .append(item_token)
+
+                token_last = item_token
 
             if int_level_grouping > 0:
                 raise m_shared.LanguageViolation(
                         index_line=index_line,
                         text="Unclosed brackets.")
 
-        return list(get_iterator_tokens(text_line))
+        return list(get_iterator_tokens(list(get_iterator_process_texts_and_comments(text_line))))
 
     def get_list_or_dict_tokens_section(
         list_pairs_lines:typing.List[typing.Tuple[int, str]]):
@@ -190,7 +194,6 @@ def get_item_tokens(
                                 list_partition[1:])))
 
         # TODO when list_pairs_lines is empty?
-
         if len(list_pairs_lines) == 1:
 
             pair_line = list_pairs_lines \
