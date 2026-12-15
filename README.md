@@ -5,8 +5,8 @@
 #### A programming language with:
 - unified syntax across every type of function; execution order is reading order
 - few brackets and other special characters
-- safety features to minimize unintended state interactions
 - static typing
+- functional (stateless) sub-language
 - potential of extensive automatic parallelization
 
 <table>
