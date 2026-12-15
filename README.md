@@ -18,36 +18,36 @@
 <td>
 
 ```bash
-var | Not
-var | Add 2
-var | If c f1 f2
-var | Function
-var | Method
-var | AtIndex 0
-var | Slice 1
-var | OverwriteAt 0 42
-var | DeleteAt 0
-var | Map Square
-var | Filter [GreaterThan 10]
-var | ToTuple2 f1 f2
+x | Not
+x | Add 2
+x | If c f1 f2
+x | Function
+x | Method
+x | AtIndex 0
+x | Slice 1
+x | OverwriteAt 0 42
+x | DeleteAt 0
+x | Map Square
+x | Filter [GreaterThan 10]
+x | ToTuple2 f1 f2
 ```
 
 </td>
 <td>
     
 ```python
-not var
-var + 2
-f1(var) if c(var) else f2(var)
-Function(var)
-var.Method()
-var[0]
-var[1:]
-var[0] = 42
-del var[0]
-[x**2 for x in var]
-[x for x in var if x > 10]
-(f1(var), f2(var))
+not x
+x + 2
+f1(x) if c(x) else f2(x)
+Function(x)
+x.Method()
+x[0]
+x[1:]
+x[0] = 42
+del x[0]
+[xi**2 for xi in x]
+[xi for xi in x if xi > 10]
+(f1(x), f2(x))
 ```
 
 </td>
