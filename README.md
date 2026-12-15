@@ -6,7 +6,7 @@
 - unified syntax across every type of function; execution order is reading order
 - few brackets and other special characters
 - static typing
-- functional (stateless) sub-language
+- stateless sub-language
 - potential of extensive automatic parallelization
 
 <table>
