@@ -54,7 +54,7 @@ var | ToTuple2 f1 f2
 </tr>
 </table>
 
-#### Function example:
+#### Program example:
 ```csharp
 WHERE ANY Main
     | To "$20, $40, $10, $40, "
