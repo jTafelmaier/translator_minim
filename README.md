@@ -11,28 +11,10 @@
 
 <table>
 <tr>
-<td>Python</td>
-<td>MINIM equivalent</td>
+<td>MINIM expression</td>
+<td>Python equivalent</td>
 </tr>
 <tr>
-<td>
-    
-```python
-not var
-var + 2
-f1(var) if c(var) else f2(var)
-Function(var)
-var.Method()
-var[0]
-var[1:]
-var[0] = 42
-del var[0]
-[x**2 for x in var]
-[x for x in var if x > 10]
-(f1(var), f2(var))
-```
-
-</td>
 <td>
 
 ```bash
@@ -48,6 +30,24 @@ var | DeleteAt 0
 var | Map Square
 var | Filter [GreaterThan 10]
 var | ToTuple2 f1 f2
+```
+
+</td>
+<td>
+    
+```python
+not var
+var + 2
+f1(var) if c(var) else f2(var)
+Function(var)
+var.Method()
+var[0]
+var[1:]
+var[0] = 42
+del var[0]
+[x**2 for x in var]
+[x for x in var if x > 10]
+(f1(var), f2(var))
 ```
 
 </td>
