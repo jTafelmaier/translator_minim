@@ -70,5 +70,21 @@ WHERE ANY Main
     WHERE TEXT IsNotEmpty
         | Length
         | GreaterThan 0
+
+
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
+
+
+WHERE LIST[INTEGER] GetStatistics
+    | STATISTICS Length GetAverage
+
+    WHERE LIST[INTEGER] GetAverage
+        | Length
+        + countItems
+        | To input
+        | Sum
+        | DivideFloat countItems
 ```
 
