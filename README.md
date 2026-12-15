@@ -29,6 +29,7 @@ var[0] = 42
 del var[0]
 [x**2 for x in var]
 [x for x in var if x > 10]
+(f1(var), f2(var))
 ```
 
 </td>
@@ -46,6 +47,7 @@ var | OverwriteAt 0 42
 var | DeleteAt 0
 var | Map Square
 var | Filter [GreaterThan 10]
+var | ToTuple2 f1 f2
 ```
 
 </td>
