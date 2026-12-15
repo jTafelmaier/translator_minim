@@ -35,7 +35,7 @@ del var[0]
 </td>
 <td>
 
-```csharp
+```bash
 var | Not
 var | Add 2
 var | If c f1 f2
@@ -55,10 +55,10 @@ var | ToTuple2 f1 f2
 </table>
 
 #### Program example:
-```csharp
+```bash
 WHERE ANY Main
-    | To "$20, $40, $10, $40, "
-    | Replace "$" ""
+    | To "€20, €40, €10, €40, "
+    | Replace "€" ""
     | Split ", "
     | Filter IsNotEmpty
     | Map ToInteger
