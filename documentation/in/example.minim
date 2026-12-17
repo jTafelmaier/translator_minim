@@ -8,15 +8,15 @@ IMPORT m_statistics
 
 
 WHERE ANY Main
-    | To "$20, $40, $10, $40, "
-    | Replace "$" ""
+    | To "€20, €40, €10, €40, "
+    | Replace "€" ""
     | Split ", "
     | Filter IsNotEmpty
     | Map ToInteger
     | GetStatistics
     | Average
     | ToText
-    | WriteToConsoleAs [Wrap "Average price: " "$"]
+    | WriteToConsoleAs [Wrap "Average price: " "€"]
 
     WHERE TEXT IsNotEmpty
         | Length
