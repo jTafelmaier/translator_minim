@@ -78,7 +78,7 @@ DATA STATISTICS
 
 
 WHERE LIST[INTEGER] GetStatistics
-    | STATISTICS Length GetAverage
+    | Statistics Length GetAverage
 
     WHERE LIST[INTEGER] GetAverage
         | Length
