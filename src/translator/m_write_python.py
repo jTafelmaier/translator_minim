@@ -74,16 +74,6 @@ def get_text_python_definition(
                 + m_common_functions.get_text_indented_one_level(text_arguments) \
                 + ")"
 
-        def get_text_datastructure_access():
-
-            return "(" \
-                + text_input \
-                + ")\n" \
-                + m_common_functions.get_text_indented_one_level(
-                    "." \
-                        + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                        + text_name_function)
-
         def get_text_datastructure_constructor():
 
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -101,7 +91,6 @@ def get_text_python_definition(
 
         return {
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
-            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_datastructure_access,
             m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_datastructure_constructor} \
             [dict_function \
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
@@ -137,7 +126,6 @@ def get_text_python_definition(
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function_reference,
-            m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS: get_text_function_reference,
             m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR: get_text_function_reference} \
             [dict_expression \
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \

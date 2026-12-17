@@ -63,7 +63,7 @@ WHERE ANY Main
     | Filter IsNotEmpty
     | Map ToInteger
     | GetStatistics
-    | .average
+    | Average
     | ToText
     | WriteToConsoleAs [Wrap "Average price: " "€"]
 

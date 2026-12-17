@@ -8,7 +8,6 @@ KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
 KEY_CATEGORY_LITERAL = "literal"
 KEY_CATEGORY_FUNCTION = "function"
 KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR = "datastructure_constructor"
-KEY_CATEGORY_DATASTRUCTURE_ACCESS = "datastructure_access"
 KEY_CATEGORY_MEMORY_READ = "memory_read"
 KEY_CATEGORY_MEMORY_WRITE = "memory_write"
 

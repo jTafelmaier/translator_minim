@@ -45,15 +45,12 @@ def get_list_data_parsed_ll(
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
                     m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first}
-
-            # TODO change datastructure access syntax
-            # TODO refactor
-            if text_token_first[0].isupper() or text_token_first.startswith("."):
+            elif text_token_first[0].isupper():
                 return get_dict_parsed_function(token)
-
-            return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
-                m_shared.Literal.KEY_TEXT_VALUE: text_token_first}
+            else:
+                return {
+                    m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
+                    m_shared.Literal.KEY_TEXT_VALUE: text_token_first}
 
         def get_dict_parsed_function(
             token:typing.Union[str, typing.List]):
@@ -72,12 +69,8 @@ def get_list_data_parsed_ll(
                         list_tokens[1:]))
 
             if text_name.isupper():
+                # TODO refactor: as "normal" function?
                 text_category = m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR
-            # TODO change to usual syntax
-            elif text_name.startswith("."):
-                text_category = m_shared.KEY_CATEGORY_DATASTRUCTURE_ACCESS
-                text_name = text_name \
-                    [1:]
             else:
                 text_category = m_shared.KEY_CATEGORY_FUNCTION
 
