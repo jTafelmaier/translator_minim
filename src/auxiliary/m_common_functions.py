@@ -83,7 +83,7 @@ def get_item_tokens(
         index_line, \
         text_line = pair_line
 
-        def get_iterator_process_texts_and_comments(
+        def get_iterator_process_texts(
             text):
 
             list_section = []
@@ -91,9 +91,6 @@ def get_item_tokens(
             c_last = ""
 
             for c in text:
-                # TODO refactor: try to separate comment processing
-                if not bool_in_text and c == "#":
-                    break
                 if c == "\"" and c_last != "\\":
                     bool_in_text = not bool_in_text
                     if not bool_in_text:
@@ -111,6 +108,28 @@ def get_item_tokens(
                 raise m_shared.LanguageViolation(
                         index_line=index_line,
                         text="String not terminated.")
+
+        def get_list_process_comments(
+            iterable_tokens:typing.Iterable):
+
+            list_return = []
+            token_last = ""
+
+            for token in iterable_tokens:
+                if token == "#":
+                    if token_last == " ":
+                        del list_return[-1]
+                        break
+                    else:
+                        raise m_shared.LanguageViolation(
+                            index_line=index_line,
+                            text="No whitespace before comment.")
+                list_return \
+                    .append(token)
+
+                token_last = token
+
+            return list_return
 
         def get_iterator_process_brackets(
             iterable_tokens:typing.Iterable[typing.Union[str, typing.Tuple[str]]]):
@@ -178,7 +197,10 @@ def get_item_tokens(
 
                 item_token_last = item_token
 
-        return list(get_iterator_tokens(get_iterator_process_texts_and_comments(text_line)))
+        return list(
+                get_iterator_tokens(
+                    get_list_process_comments(
+                        get_iterator_process_texts(text_line))))
 
     def get_list_or_dict_tokens_section(
         list_pairs_lines:typing.List[typing.Tuple[int, str]]):
