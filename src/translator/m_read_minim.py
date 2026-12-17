@@ -41,12 +41,12 @@ def get_list_data_parsed_ll(
             else:
                 text_token_first = token
 
-            if text_token_first[0].islower():
+            if text_token_first[0].isupper():
+                return get_dict_parsed_function(token)
+            elif text_token_first[0].islower():
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
                     m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first}
-            elif text_token_first[0].isupper():
-                return get_dict_parsed_function(token)
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
