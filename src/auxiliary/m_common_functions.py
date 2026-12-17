@@ -177,7 +177,6 @@ def get_item_tokens(
             list_tokens_section = []
             item_token_last = ""
 
-            # TODO test further
             for item_token in itertools.chain(get_iterator_process_brackets(iterable_tokens), [" "]):
                 if isinstance(item_token, tuple):
                     yield item_token \
@@ -217,7 +216,6 @@ def get_item_tokens(
                                     pair_line[1][4:]),
                                 list_partition[1:])))
 
-        # TODO when list_pairs_lines is empty?
         if len(list_pairs_lines) == 1:
 
             pair_line = list_pairs_lines \
