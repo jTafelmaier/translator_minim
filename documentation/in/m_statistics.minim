@@ -8,7 +8,7 @@ DATA STATISTICS
 
 
 WHERE LIST GetStatistics
-    | STATISTICS Length GetAverage
+    | Statistics Length GetAverage
 
     WHERE LIST GetAverage
         | Length

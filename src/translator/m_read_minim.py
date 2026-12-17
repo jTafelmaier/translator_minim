@@ -68,14 +68,8 @@ def get_list_data_parsed_ll(
                         get_dict_parsed_expression,
                         list_tokens[1:]))
 
-            if text_name.isupper():
-                # TODO refactor: as "normal" function?
-                text_category = m_shared.KEY_CATEGORY_DATASTRUCTURE_CONSTRUCTOR
-            else:
-                text_category = m_shared.KEY_CATEGORY_FUNCTION
-
             return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: text_category,
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
                 m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
                 m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS: list_dicts_arguments}
 
