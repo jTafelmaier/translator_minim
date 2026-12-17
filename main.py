@@ -25,18 +25,18 @@ def main():
             text_ll = file_ll \
                 .read()
 
-        try:
-            text_python_main = m_translator_minim_to_python.get_text_python(text_ll)
-        except m_shared.LanguageViolation as language_violation:
-            print("file \"" + path_in + "\", " + str(language_violation))
-            return
+        text_python_main = m_translator_minim_to_python.get_text_python(text_ll)
 
         with open(PATH_DIRECTORY_OUT + name_file + ".py", "w", encoding="utf-8") as file_python:
             file_python \
                 .write(text_python_main)
 
-    for name_file in os.listdir(PATH_DIRECTORY_IN):
-        translate_file(name_file.partition(".")[0])
+    try:
+        for name_file in os.listdir(PATH_DIRECTORY_IN):
+            translate_file(name_file.partition(".")[0])
+    except m_shared.LanguageViolation as language_violation:
+        print("Error in translation: file \"" + name_file + "\", " + str(language_violation))
+        return None
 
     print("All translations successful.")
 
