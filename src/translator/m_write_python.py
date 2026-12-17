@@ -97,7 +97,7 @@ def get_text_python_definition(
                                     text_input=text_input,
                                     dict_function=dict_argument),
                                 list_dicts_arguments)) \
-                    + ")\n")
+                    + ")")
 
         return {
             m_shared.KEY_CATEGORY_FUNCTION: get_text_function,
@@ -211,17 +211,42 @@ def get_text_python_definition(
         text_name_class = dict_definition \
             [m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE]
 
+        list_lists_tokens_members = dict_definition \
+            [m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]
+
+        def get_text_function_member_access(
+            list_tokens_member:typing.List):
+
+            _, \
+            text_name_member = list_tokens_member
+
+            return "def " \
+                + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                + text_name_member[0].upper() \
+                + text_name_member[1:] \
+                + "(\n" \
+                + m_common_functions.get_text_indented_one_level("datastructure:" \
+                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + text_name_class \
+                    + "):\n\nreturn datastructure." \
+                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + text_name_member)
+
         text_members = "\n" \
             .join(
-                get_list_text_variable_definitions_parsed(
-                    dict_definition \
-                        [m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]))
+                get_list_text_variable_definitions_parsed(list_lists_tokens_members))
 
         return "@dataclasses.dataclass()\nclass " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
             + text_name_class \
             + ":\n" \
-            + m_common_functions.get_text_indented_one_level(text_members)
+            + m_common_functions.get_text_indented_one_level(text_members) \
+            + "\n\n" \
+            + "\n\n" \
+                .join(
+                    map(
+                        get_text_function_member_access,
+                        list_lists_tokens_members))
 
     def get_text_python_definition_function():
 
