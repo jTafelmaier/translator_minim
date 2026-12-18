@@ -32,6 +32,19 @@ def get_list_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
                 m_shared.Import.KEY_NAME_MODULE: text_name_module}
 
+        def get_dict_parsed_argument(
+            item:typing.Dict):
+
+            _, \
+            text_type, \
+            text_name = item \
+                [m_common_functions.KEY_LIST_TOKENS]
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_ARGUMENT,
+                m_shared.Argument.KEY_TEXT_NAME: text_name,
+                m_shared.Argument.KEY_TEXT_TYPE: text_type}
+
         def get_dict_parsed_function(
             token:typing.Union[str, typing.List]):
 
@@ -103,26 +116,19 @@ def get_list_data_parsed_ll(
 
         def get_dict_definition_datastructure():
 
-            def get_list_tokens_member(
-                dict_member:typing.Dict):
-
-                return dict_member \
-                    [m_common_functions.KEY_LIST_TOKENS] \
-                    [1:]
-
             text_name_datastructure = get_list_tokens_first() \
                 [1]
 
-            list_lists_tokens_members = list(
+            list_dicts_members = list(
                     map(
-                        get_list_tokens_member,
+                        get_dict_parsed_argument,
                         item_definition \
                             [1:]))
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE,
                 m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE: text_name_datastructure,
-                m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS: list_lists_tokens_members}
+                m_shared.Definition_datastructure.KEY_ARRAY_DICTS_MEMBERS: list_dicts_members}
 
         def get_dict_definition_function():
 
@@ -141,14 +147,6 @@ def get_list_data_parsed_ll(
                 item_block:typing.Union[typing.Dict, typing.List]):
 
                 return not is_operation(item_block)
-
-            def get_list_tokens_argument(
-                item:typing.Dict):
-
-                # TODO extend
-                return item \
-                    [m_common_functions.KEY_LIST_TOKENS] \
-                    [1:]
 
             def get_dict_parsed_operation(
                 item:typing.Dict):
@@ -177,9 +175,10 @@ def get_list_data_parsed_ll(
                     list_items=list_items_remaining,
                     function_begin_second=is_not_operation)
 
-            list_lists_tokens_arguments = list(
+            # TODO refactor?
+            list_dicts_arguments = list(
                     map(
-                        get_list_tokens_argument,
+                        get_dict_parsed_argument,
                         list_items_arguments))
 
             list_dicts_parsed_operations = list(
@@ -196,7 +195,7 @@ def get_list_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,
                 m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION: text_type_function,
                 m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION: text_name_function,
-                m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS: list_lists_tokens_arguments,
+                m_shared.Definition_function.KEY_ARRAY_DICTS_ARGUMENTS: list_dicts_arguments,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS: list_dicts_parsed_operations,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 

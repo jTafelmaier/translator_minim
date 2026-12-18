@@ -5,6 +5,7 @@
 KEY_CATEGORY_IMPORT = "import"
 KEY_CATEGORY_DEFINITION_DATASTRUCTURE = "definition_datastructure"
 KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
+KEY_CATEGORY_ARGUMENT = "argument"
 KEY_CATEGORY_LITERAL = "literal"
 KEY_CATEGORY_FUNCTION = "function"
 KEY_CATEGORY_MEMORY_READ = "memory_read"
@@ -24,16 +25,22 @@ class Import:
 class Definition_datastructure:
 
     KEY_TEXT_NAME_DATASTRUCTURE = "name_datastructure"
-    KEY_ARRAY_ARRAYS_TOKENS_MEMBERS = "members"
+    KEY_ARRAY_DICTS_MEMBERS = "members"
 
 
 class Definition_function:
 
     KEY_TEXT_TYPE_FUNCTION = "type_function"
     KEY_TEXT_NAME_FUNCTION = "name_function"
-    KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS = "arguments"
+    KEY_ARRAY_DICTS_ARGUMENTS = "arguments"
     KEY_ARRAY_DICTS_OPERATIONS = "operations"
     KEY_ARRAY_DICTS_INNER_DEFINITIONS = "inner_definitions"
+
+
+class Argument:
+
+    KEY_TEXT_NAME = "name"
+    KEY_TEXT_TYPE = "type"
 
 
 class Function_reference:

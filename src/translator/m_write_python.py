@@ -149,23 +149,22 @@ def get_text_python_definition(
             return text_python_current_expression
 
     def get_list_text_variable_definitions_parsed(
-        list_lists_tokens_arguments:typing.List[typing.List]):
+        list_dicts_arguments:typing.List[typing.List]):
 
         def get_text_variable_definitions(
-            list_tokens:typing.List):
-
-            text_type_in, \
-            text_name_member = list_tokens
+            dict_argument:typing.Dict):
 
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + text_name_member \
+                + dict_argument \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
                 + ":" \
-                + get_text_type_python(text_type_in)
+                + get_text_type_python(dict_argument \
+                    [m_shared.Argument.KEY_TEXT_TYPE])
 
         return list(
                 map(
                     get_text_variable_definitions,
-                    list_lists_tokens_arguments))
+                    list_dicts_arguments))
 
     def get_text_python_import():
 
@@ -181,14 +180,15 @@ def get_text_python_definition(
         text_name_class = dict_definition \
             [m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE]
 
-        list_lists_tokens_members = dict_definition \
-            [m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]
+        list_dicts_members = dict_definition \
+            [m_shared.Definition_datastructure.KEY_ARRAY_DICTS_MEMBERS]
 
+        # TODO move below
         def get_text_function_member_access(
-            list_tokens_member:typing.List):
+            dict_member:typing.Dict):
 
-            _, \
-            text_name_member = list_tokens_member
+            text_name_member = dict_member \
+                [m_shared.Argument.KEY_TEXT_NAME]
 
             return "def " \
                 + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -203,32 +203,30 @@ def get_text_python_definition(
                     + text_name_member)
 
         def get_text_argument_constructor(
-            list_tokens_member:typing.List):
-
-            text_type_member, \
-            text_name_member = list_tokens_member
+            dict_member:typing.Dict):
 
             return TEXT_FUNCTION \
-                + text_name_member \
+                + dict_member \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
                 + ":typing.Callable[[typing.Any], " \
-                + get_text_type_python(text_type_member) \
+                + get_text_type_python(
+                    dict_member \
+                        [m_shared.Argument.KEY_TEXT_TYPE]) \
                 + "]"
 
         def get_text_function_call_constructor(
-            list_tokens_member:typing.List):
-
-            text_type_member, \
-            text_name_member = list_tokens_member
+            dict_member:typing.Dict):
 
             return TEXT_FUNCTION \
-                + text_name_member \
+                + dict_member \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
                 + "(" \
                 + TEXT_INPUT \
                 + ")"
 
         text_members = "\n" \
             .join(
-                get_list_text_variable_definitions_parsed(list_lists_tokens_members))
+                get_list_text_variable_definitions_parsed(list_dicts_members))
 
         text_constructor = ",\n" \
             .join(
@@ -238,7 +236,7 @@ def get_text_python_definition(
                 + list(
                     map(
                         get_text_argument_constructor,
-                        list_lists_tokens_members))) \
+                        list_dicts_members))) \
             + "):\n\n" \
             + "return " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -249,7 +247,7 @@ def get_text_python_definition(
                     .join(
                         map(
                         get_text_function_call_constructor,
-                        list_lists_tokens_members)) \
+                        list_dicts_members)) \
                 + ")")
 
         return "@dataclasses.dataclass()\nclass " \
@@ -268,7 +266,7 @@ def get_text_python_definition(
                 .join(
                     map(
                         get_text_function_member_access,
-                        list_lists_tokens_members))
+                        list_dicts_members))
 
     def get_text_python_definition_function():
 
@@ -287,7 +285,7 @@ def get_text_python_definition(
                         + text_type_python] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
-                            [m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS])) \
+                            [m_shared.Definition_function.KEY_ARRAY_DICTS_ARGUMENTS])) \
             + "):\n\n" \
             + get_text_python_section(
                 dict_definition \
