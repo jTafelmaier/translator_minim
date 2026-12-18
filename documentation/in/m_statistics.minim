@@ -11,9 +11,6 @@ WHERE LIST GetStatistics
     | Statistics Length GetAverage
 
     WHERE LIST GetAverage
-        | Length
-        + countItems
-        | To input
         | Sum
-        | DivideFloat countItems
+        | DivideFloat [input | Length]
 

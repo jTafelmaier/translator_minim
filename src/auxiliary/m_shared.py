@@ -50,6 +50,7 @@ class Memory_write:
 class Memory_read:
 
     KEY_TEXT_KEY_MEMORY = "key_memory_read"
+    KEY_OPERATIONS = "key_operations"
 
 
 class Literal:

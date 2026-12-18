@@ -44,9 +44,21 @@ def get_list_data_parsed_ll(
             if text_token_first[0].isupper():
                 return get_dict_parsed_function(token)
             elif text_token_first[0].islower():
+                # TODO refactor?
+                list_operations = list(
+                        map(
+                            get_dict_parsed_function,
+                            list(
+                                m_common_functions.get_iterator_lists_split(
+                                    list_input=token[1:],
+                                    function_start_new_list=lambda x: x == KEYWORD_FUNCTION_CALL,
+                                    bool_include_split_item=False)) \
+                                [1:]))
+
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
-                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first}
+                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first,
+                    m_shared.Memory_read.KEY_OPERATIONS: list_operations}
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
@@ -139,7 +151,7 @@ def get_list_data_parsed_ll(
                     [0] \
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [0] \
-                    != "|"
+                    != KEYWORD_FUNCTION_CALL
 
             def get_dict_parsed_operation(
                 list_tokens:typing.List):

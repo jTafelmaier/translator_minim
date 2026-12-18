@@ -38,18 +38,21 @@ def get_tuple_lists_partition(
 
 def get_iterator_lists_split(
     list_input:typing.List,
-    function_start_new_list:typing.Callable[[typing.Any], bool]):
+    function_start_new_list:typing.Callable[[typing.Any], bool],
+    bool_include_split_item:bool = True):
 
     list_partition = []
 
     for item in list_input:
+        bool_new_list = function_start_new_list(item)
 
-        if function_start_new_list(item):
+        if bool_new_list:
             yield list_partition
             list_partition = []
 
-        list_partition \
-            .append(item)
+        if not bool_new_list or bool_include_split_item:
+            list_partition \
+                .append(item)
 
     yield list_partition
 

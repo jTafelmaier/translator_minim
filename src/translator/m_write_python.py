@@ -80,9 +80,13 @@ def get_text_python_definition(
 
         def get_text_memory_read():
 
-            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + dict_expression \
-                    [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY]
+            return get_text_operations(
+                    text_input=TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                        + dict_expression \
+                            [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY],
+                    list_dicts_operations=dict_expression \
+                        [m_shared.Memory_read.KEY_OPERATIONS],
+                    bool_allow_memory_write=False)
 
         def get_text_function_reference():
 
@@ -103,12 +107,12 @@ def get_text_python_definition(
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
-    def get_text_operations():
+    def get_text_operations(
+        text_input:str,
+        list_dicts_operations:typing.List,
+        bool_allow_memory_write:bool):
 
-        list_dicts_operations = dict_definition \
-            [m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS]
-
-        text_python_current_expression = TEXT_INPUT
+        text_python_current_expression = text_input
 
         text_python_finished_expressions = ""
 
@@ -116,6 +120,8 @@ def get_text_python_definition(
         for dict_operation in list_dicts_operations:
 
             if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
+                if not bool_allow_memory_write:
+                    raise Exception("memory write")
 
                 text_key_memory = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                     + dict_operation \
@@ -134,9 +140,13 @@ def get_text_python_definition(
                         text_input=text_python_current_expression,
                         dict_function=dict_operation)
 
-        return text_python_finished_expressions \
-            + "return " \
-            + text_python_current_expression
+        # TODO refactor: return
+        if bool_allow_memory_write:
+            return text_python_finished_expressions \
+                + "return " \
+                + text_python_current_expression
+        else:
+            return text_python_current_expression
 
     def get_list_text_variable_definitions_parsed(
         list_lists_tokens_arguments:typing.List[typing.List]):
@@ -282,7 +292,11 @@ def get_text_python_definition(
             + get_text_python_section(
                 dict_definition \
                     [m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS]) \
-            + get_text_operations()
+            + get_text_operations(
+                text_input=TEXT_INPUT,
+                list_dicts_operations=dict_definition \
+                    [m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS],
+                bool_allow_memory_write=True)
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
