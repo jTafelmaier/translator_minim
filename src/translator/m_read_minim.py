@@ -169,11 +169,10 @@ def get_list_data_parsed_ll(
                 [2]
 
             list_dicts_operations, \
-            list_first_inner_definition, \
-            list_items_other_inner_definitions = m_common_functions.get_tuple_lists_partition(
+            list_items_inner_definitions = m_common_functions.get_pair_lists_partition(
                     list_items=list_definition \
                         [1:],
-                    function_separate=is_not_operation)
+                    function_begin_second=is_not_operation)
 
             list_lists_tokens_arguments = []
             list_lists_tokens_operations = []
@@ -194,8 +193,7 @@ def get_list_data_parsed_ll(
             list_dicts_parsed_inner_definitions = list(
                     map(
                         get_dict_parsed_definition,
-                        list_first_inner_definition
-                        + list_items_other_inner_definitions))
+                        list_items_inner_definitions))
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,

@@ -36,6 +36,20 @@ def get_tuple_lists_partition(
         list(iterator_texts))
 
 
+def get_pair_lists_partition(
+    list_items:typing.List,
+    function_begin_second:typing.Callable[[typing.Any], bool]):
+
+    tuple_separate = get_tuple_lists_partition(
+            list_items=list_items,
+            function_separate=function_begin_second)
+
+    return (
+        tuple_separate[0],
+        tuple_separate[1] \
+            + tuple_separate[2])
+
+
 def get_iterator_lists_split(
     list_input:typing.List,
     function_start_new_list:typing.Callable[[typing.Any], bool],
