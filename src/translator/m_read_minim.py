@@ -95,21 +95,6 @@ def get_list_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_WRITE,
                 m_shared.Memory_write.KEY_TEXT_KEY_MEMORY: text_key_memory}
 
-        # TODO move below
-        if isinstance(item_definition, dict):
-
-            list_tokens = item_definition \
-                [m_common_functions.KEY_LIST_TOKENS]
-
-            if len(list_tokens) == 0:
-                return None
-            elif list_tokens[0] == KEYWORD_IMPORT:
-                return get_dict_parsed_import()
-            else:
-                raise m_shared.LanguageViolation(
-                        index_line=item_definition[m_common_functions.KEY_INDEX_LINE],
-                        text="One-line definition that is not an import")
-
         def get_list_tokens_first():
 
             return item_definition \
@@ -214,6 +199,20 @@ def get_list_data_parsed_ll(
                 m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS: list_lists_tokens_arguments,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS: list_dicts_parsed_operations,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
+
+        if isinstance(item_definition, dict):
+
+            list_tokens = item_definition \
+                [m_common_functions.KEY_LIST_TOKENS]
+
+            if len(list_tokens) == 0:
+                return None
+            elif list_tokens[0] == KEYWORD_IMPORT:
+                return get_dict_parsed_import()
+            else:
+                raise m_shared.LanguageViolation(
+                        index_line=item_definition[m_common_functions.KEY_INDEX_LINE],
+                        text="One-line definition that is not an import")
 
         return {
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
