@@ -109,10 +109,8 @@ def get_list_data_parsed_ll(
                         index_line=item_definition[m_common_functions.KEY_INDEX_LINE],
                         text="One-line definition that is not an import")
 
-        list_definition = item_definition
-
         # TODO refactor: as function
-        list_tokens_first = list_definition \
+        list_tokens_first = item_definition \
             [0] \
             [m_common_functions.KEY_LIST_TOKENS]
 
@@ -131,7 +129,7 @@ def get_list_data_parsed_ll(
             list_lists_tokens_members = list(
                     map(
                         get_list_tokens_member,
-                        list_definition \
+                        item_definition \
                             [1:]))
 
             return {
@@ -185,7 +183,7 @@ def get_list_data_parsed_ll(
 
             list_items_arguments, \
             list_items_remaining = m_common_functions.get_pair_lists_partition(
-                    list_items=list_definition \
+                    list_items=item_definition \
                         [1:],
                     function_begin_second=is_operation)
 
