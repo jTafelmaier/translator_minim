@@ -183,25 +183,6 @@ def get_text_python_definition(
         list_dicts_members = dict_definition \
             [m_shared.Definition_datastructure.KEY_ARRAY_DICTS_MEMBERS]
 
-        # TODO move below
-        def get_text_function_member_access(
-            dict_member:typing.Dict):
-
-            text_name_member = dict_member \
-                [m_shared.Argument.KEY_TEXT_NAME]
-
-            return "def " \
-                + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + text_name_member[0].upper() \
-                + text_name_member[1:] \
-                + "(\n" \
-                + m_common_functions.get_text_indented_one_level("datastructure:" \
-                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                    + text_name_class \
-                    + "):\n\nreturn datastructure." \
-                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                    + text_name_member)
-
         def get_text_argument_constructor(
             dict_member:typing.Dict):
 
@@ -223,6 +204,24 @@ def get_text_python_definition(
                 + "(" \
                 + TEXT_INPUT \
                 + ")"
+
+        def get_text_function_member_access(
+            dict_member:typing.Dict):
+
+            text_name_member = dict_member \
+                [m_shared.Argument.KEY_TEXT_NAME]
+
+            return "def " \
+                + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                + text_name_member[0].upper() \
+                + text_name_member[1:] \
+                + "(\n" \
+                + m_common_functions.get_text_indented_one_level("datastructure:" \
+                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + text_name_class \
+                    + "):\n\nreturn datastructure." \
+                    + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + text_name_member)
 
         text_members = "\n" \
             .join(
