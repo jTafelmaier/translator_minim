@@ -95,6 +95,7 @@ def get_list_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_WRITE,
                 m_shared.Memory_write.KEY_TEXT_KEY_MEMORY: text_key_memory}
 
+        # TODO move below
         if isinstance(item_definition, dict):
 
             list_tokens = item_definition \
@@ -109,10 +110,11 @@ def get_list_data_parsed_ll(
                         index_line=item_definition[m_common_functions.KEY_INDEX_LINE],
                         text="One-line definition that is not an import")
 
-        # TODO refactor: as function
-        list_tokens_first = item_definition \
-            [0] \
-            [m_common_functions.KEY_LIST_TOKENS]
+        def get_list_tokens_first():
+
+            return item_definition \
+                [0] \
+                [m_common_functions.KEY_LIST_TOKENS]
 
         def get_dict_definition_datastructure():
 
@@ -123,7 +125,7 @@ def get_list_data_parsed_ll(
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [1:]
 
-            text_name_datastructure = list_tokens_first \
+            text_name_datastructure = get_list_tokens_first() \
                 [1]
 
             list_lists_tokens_members = list(
@@ -175,11 +177,9 @@ def get_list_data_parsed_ll(
                     [list_tokens[0]] \
                     (list_tokens[1:])
 
-            text_type_function = list_tokens_first \
-                [1]
-
-            text_name_function = list_tokens_first \
-                [2]
+            _, \
+            text_type_function, \
+            text_name_function = get_list_tokens_first()
 
             list_items_arguments, \
             list_items_remaining = m_common_functions.get_pair_lists_partition(
@@ -218,7 +218,7 @@ def get_list_data_parsed_ll(
         return {
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
             KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
-            [list_tokens_first[0]] \
+            [get_list_tokens_first()[0]] \
             ()
 
     return list(
