@@ -2,19 +2,6 @@
 
 
 
-DATA STATISTICS
-    - INTEGER count
-    - INTEGER average
-
-
-WHERE LIST GetStatistics
-    | Statistics Length GetAverage
-
-    WHERE LIST GetAverage
-        | Sum
-        | DivideFloat [input | Length]
-
-
 WHERE ANY Main
     | To "€20, €40, €10, €40, "
     | Replace "€" ""
@@ -29,4 +16,17 @@ WHERE ANY Main
     WHERE TEXT IsNotEmpty
         | Length
         | GreaterThan 0
+
+
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
+
+
+WHERE LIST GetStatistics
+    | Statistics Length GetAverage
+
+    WHERE LIST GetAverage
+        | Sum
+        | DivideFloat [input | Length]
 

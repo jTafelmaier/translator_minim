@@ -77,14 +77,11 @@ DATA STATISTICS
     - INTEGER average
 
 
-WHERE LIST[INTEGER] GetStatistics
+WHERE LIST GetStatistics
     | Statistics Length GetAverage
 
-    WHERE LIST[INTEGER] GetAverage
-        | Length
-        + countItems
-        | To input
+    WHERE LIST GetAverage
         | Sum
-        | DivideFloat countItems
+        | DivideFloat [input | Length]
 ```
 
