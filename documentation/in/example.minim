@@ -2,9 +2,17 @@
 
 
 
-IMPORT m_statistics
+DATA STATISTICS
+    - INTEGER count
+    - INTEGER average
 
 
+WHERE LIST GetStatistics
+    | Statistics Length GetAverage
+
+    WHERE LIST GetAverage
+        | Sum
+        | DivideFloat [input | Length]
 
 
 WHERE ANY Main
