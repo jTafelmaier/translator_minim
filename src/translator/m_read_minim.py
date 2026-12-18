@@ -141,20 +141,35 @@ def get_list_data_parsed_ll(
 
         def get_dict_definition_function():
 
-            def is_not_operation(
+            def is_operation(
                 item_block:typing.Union[typing.Dict, typing.List]):
 
-                if not isinstance(item_block, list):
+                if isinstance(item_block, list):
                     return False
 
                 return item_block \
-                    [0] \
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [0] \
-                    != KEYWORD_FUNCTION_CALL
+                    == KEYWORD_FUNCTION_CALL
+
+            def is_not_operation(
+                item_block:typing.Union[typing.Dict, typing.List]):
+
+                return not is_operation(item_block)
+
+            def get_list_tokens_argument(
+                item:typing.Dict):
+
+                # TODO extend
+                return item \
+                    [m_common_functions.KEY_LIST_TOKENS] \
+                    [1:]
 
             def get_dict_parsed_operation(
-                list_tokens:typing.List):
+                item:typing.Dict):
+
+                list_tokens = item \
+                    [m_common_functions.KEY_LIST_TOKENS]
 
                 return {
                     KEYWORD_FUNCTION_CALL: get_dict_parsed_function,
@@ -168,27 +183,26 @@ def get_list_data_parsed_ll(
             text_name_function = list_tokens_first \
                 [2]
 
-            list_dicts_operations, \
-            list_items_inner_definitions = m_common_functions.get_pair_lists_partition(
+            list_items_arguments, \
+            list_items_remaining = m_common_functions.get_pair_lists_partition(
                     list_items=list_definition \
                         [1:],
+                    function_begin_second=is_operation)
+
+            list_items_operations, \
+            list_items_inner_definitions = m_common_functions.get_pair_lists_partition(
+                    list_items=list_items_remaining,
                     function_begin_second=is_not_operation)
 
-            list_lists_tokens_arguments = []
-            list_lists_tokens_operations = []
-
-            # TODO refactor
-            for dict_operation in list_dicts_operations:
-                list_tokens = dict_operation \
-                    [m_common_functions.KEY_LIST_TOKENS]
-
-                (list_lists_tokens_arguments if list_tokens[0] == "-" else list_lists_tokens_operations) \
-                    .append(list_tokens)
+            list_lists_tokens_arguments = list(
+                    map(
+                        get_list_tokens_argument,
+                        list_items_arguments))
 
             list_dicts_parsed_operations = list(
                     map(
                         get_dict_parsed_operation,
-                        list_lists_tokens_operations))
+                        list_items_operations))
 
             list_dicts_parsed_inner_definitions = list(
                     map(
