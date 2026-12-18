@@ -32,6 +32,27 @@ def get_list_data_parsed_ll(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
                 m_shared.Import.KEY_NAME_MODULE: text_name_module}
 
+        def get_dict_parsed_function(
+            token:typing.Union[str, typing.List]):
+
+            if isinstance(token, list):
+                list_tokens = token
+            else:
+                list_tokens = [token]
+
+            text_name = list_tokens \
+                [0]
+
+            list_dicts_arguments = list(
+                    map(
+                        get_dict_parsed_expression,
+                        list_tokens[1:]))
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
+                m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
+                m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS: list_dicts_arguments}
+
         def get_dict_parsed_expression(
             token:typing.Union[str, typing.List]):
 
@@ -63,27 +84,6 @@ def get_list_data_parsed_ll(
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
                     m_shared.Literal.KEY_TEXT_VALUE: text_token_first}
-
-        def get_dict_parsed_function(
-            token:typing.Union[str, typing.List]):
-
-            if isinstance(token, list):
-                list_tokens = token
-            else:
-                list_tokens = [token]
-
-            text_name = list_tokens \
-                [0]
-
-            list_dicts_arguments = list(
-                    map(
-                        get_dict_parsed_expression,
-                        list_tokens[1:]))
-
-            return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
-                m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
-                m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS: list_dicts_arguments}
 
         def get_dict_parsed_memory_write(
             list_tokens:typing.List[str]):
