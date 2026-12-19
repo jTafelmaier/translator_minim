@@ -175,7 +175,6 @@ def get_list_data_parsed_minim(
                     (list_tokens[1:])
 
             _, \
-            text_type_function, \
             text_name_function = get_list_tokens_first()
 
             list_items_arguments, \
@@ -203,7 +202,6 @@ def get_list_data_parsed_minim(
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,
-                m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION: text_type_function,
                 m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION: text_name_function,
                 m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS: list_dicts_arguments,
                 m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS: list_dicts_parsed_operations,

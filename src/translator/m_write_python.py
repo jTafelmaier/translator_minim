@@ -274,11 +274,7 @@ def get_text_python_definition(
         text_body = ",\n" \
             .join(
                 [
-                    TEXT_INPUT
-                        + ":"
-                        + get_text_type_python(
-                            dict_definition
-                                [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])] \
+                    TEXT_INPUT] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
                             [m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS])) \
