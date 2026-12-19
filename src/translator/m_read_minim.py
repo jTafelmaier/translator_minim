@@ -19,18 +19,31 @@ def get_list_data_parsed_minim(
     KEYWORD_FUNCTION_CALL = "|"
     KEYWORD_MEMORY_WRITE = "+"
 
+    def is_not_import(
+        item_file:typing.Union[typing.Dict, typing.List]):
+
+        return isinstance(
+                item_file,
+                list)
+
+    def get_dict_parsed_import(
+        item:typing.Dict):
+
+        text_token_first, \
+        text_name_module = item \
+            [m_common_functions.KEY_LIST_TOKENS]
+
+        if text_token_first != KEYWORD_IMPORT:
+            raise m_shared.LanguageViolation(
+                    index_line=item[m_common_functions.KEY_INDEX_LINE],
+                    text="One-line definition that is not an import")
+
+        return {
+            m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
+            m_shared.Import.KEY_NAME_MODULE: text_name_module}
+
     def get_dict_parsed_definition(
-        item_definition:typing.Union[typing.Dict, typing.List]):
-
-        def get_dict_parsed_import():
-
-            text_name_module = item_definition \
-                [m_common_functions.KEY_LIST_TOKENS] \
-                [1]
-
-            return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_IMPORT,
-                m_shared.Import.KEY_NAME_MODULE: text_name_module}
+        list_definition:typing.List):
 
         def get_dict_parsed_argument(
             item:typing.Dict):
@@ -109,7 +122,7 @@ def get_list_data_parsed_minim(
 
         def get_list_tokens_first():
 
-            return item_definition \
+            return list_definition \
                 [0] \
                 [m_common_functions.KEY_LIST_TOKENS]
 
@@ -120,7 +133,7 @@ def get_list_data_parsed_minim(
 
             # TODO refactor: duplicate
             list_dicts_members = m_common_functions.get_list_map(
-                    iterable_items=item_definition \
+                    iterable_items=list_definition \
                         [1:],
                     function_map=get_dict_parsed_argument)
 
@@ -165,7 +178,7 @@ def get_list_data_parsed_minim(
 
             list_items_arguments, \
             list_items_remaining = m_common_functions.get_pair_lists_partition(
-                    list_items=item_definition \
+                    list_items=list_definition \
                         [1:],
                     function_begin_second=is_operation)
 
@@ -194,30 +207,21 @@ def get_list_data_parsed_minim(
                 m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS: list_dicts_parsed_operations,
                 m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
-        if isinstance(item_definition, dict):
-
-            list_tokens = item_definition \
-                [m_common_functions.KEY_LIST_TOKENS]
-
-            if len(list_tokens) == 0:
-                return None
-            elif list_tokens[0] == KEYWORD_IMPORT:
-                return get_dict_parsed_import()
-            else:
-                raise m_shared.LanguageViolation(
-                        index_line=item_definition[m_common_functions.KEY_INDEX_LINE],
-                        text="One-line definition that is not an import")
-
         return {
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
             KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
             [get_list_tokens_first()[0]] \
             ()
 
-    return list(
-            filter(
-                lambda x: x is not None,
-                map(
-                    get_dict_parsed_definition,
-                    list_file)))
+    list_items_imports, \
+    list_items_definitions = m_common_functions.get_pair_lists_partition(
+            list_items=list_file,
+            function_begin_second=is_not_import)
+
+    return m_common_functions.get_list_map(
+            iterable_items=list_items_imports,
+            function_map=get_dict_parsed_import) \
+        + m_common_functions.get_list_map(
+                iterable_items=list_items_definitions,
+                function_map=get_dict_parsed_definition)
 
