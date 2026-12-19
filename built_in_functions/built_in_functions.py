@@ -11,7 +11,7 @@ def np_Unchanged(
     return item_input
 
 
-def np_To(
+def np_StartFrom(
     item_input:typing.Any,
     item_other:typing.Any):
 

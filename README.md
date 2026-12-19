@@ -57,7 +57,7 @@ x | ToTuple2 f1 f2
 #### Program example:
 ```bash
 WHERE ANY Main
-    | To "€20, €40, €10, €40, "
+    | StartFrom "€20, €40, €10, €40, "
     | Replace "€" ""
     | Split ", "
     | Filter IsNotEmpty
