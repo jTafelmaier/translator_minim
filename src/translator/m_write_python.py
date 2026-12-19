@@ -114,40 +114,6 @@ def get_text_python_definition(
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
-    # TODO refactor: move below
-    def get_text_operations(
-        text_input:str,
-        list_dicts_operations:typing.List):
-
-        text_python_current_expression = text_input
-
-        text_python_finished_expressions = ""
-
-        # TODO refactor
-        for dict_operation in list_dicts_operations:
-
-            if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
-                text_key_memory = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                    + dict_operation \
-                        [m_shared.Memory_write.KEY_TEXT_KEY_MEMORY]
-
-                text_python_finished_expressions = text_python_finished_expressions \
-                    + text_key_memory \
-                    + " = " \
-                    + text_python_current_expression \
-                    + "\n\n"
-
-                text_python_current_expression = text_key_memory
-
-            else:
-                text_python_current_expression = get_text_function_call(
-                        text_input=text_python_current_expression,
-                        dict_function=dict_operation)
-
-        return text_python_finished_expressions \
-            + "return " \
-            + text_python_current_expression
-
     def get_list_text_variable_definitions_parsed(
         list_dicts_arguments:typing.List[typing.List]):
 
@@ -267,6 +233,37 @@ def get_text_python_definition(
 
     def get_text_python_definition_function():
 
+        def get_text_operations():
+
+            text_python_current_expression = TEXT_INPUT
+
+            text_python_finished_expressions = ""
+
+            # TODO refactor
+            for dict_operation in dict_definition[m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS]:
+
+                if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
+                    text_key_memory = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                        + dict_operation \
+                            [m_shared.Memory_write.KEY_TEXT_KEY_MEMORY]
+
+                    text_python_finished_expressions = text_python_finished_expressions \
+                        + text_key_memory \
+                        + " = " \
+                        + text_python_current_expression \
+                        + "\n\n"
+
+                    text_python_current_expression = text_key_memory
+
+                else:
+                    text_python_current_expression = get_text_function_call(
+                            text_input=text_python_current_expression,
+                            dict_function=dict_operation)
+
+            return text_python_finished_expressions \
+                + "return " \
+                + text_python_current_expression
+
         text_body = ",\n" \
             .join(
                 [
@@ -278,10 +275,7 @@ def get_text_python_definition(
             + get_text_python_section(
                 dict_definition \
                     [m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS]) \
-            + get_text_operations(
-                text_input=TEXT_INPUT,
-                list_dicts_operations=dict_definition \
-                    [m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS])
+            + get_text_operations()
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
