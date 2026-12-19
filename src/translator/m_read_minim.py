@@ -78,7 +78,7 @@ def get_list_data_parsed_ll(
             if text_token_first[0].isupper():
                 return get_dict_parsed_function(token)
             elif text_token_first[0].islower():
-                # TODO refactor?
+                # TODO refactor? potential duplicate
                 list_operations = list(
                         map(
                             get_dict_parsed_function,
@@ -175,21 +175,17 @@ def get_list_data_parsed_ll(
                     list_items=list_items_remaining,
                     function_begin_second=is_not_operation)
 
-            # TODO refactor?
-            list_dicts_arguments = list(
-                    map(
-                        get_dict_parsed_argument,
-                        list_items_arguments))
+            list_dicts_arguments = m_common_functions.get_list_map(
+                    iterable_items=list_items_arguments,
+                    function_map=get_dict_parsed_argument)
 
-            list_dicts_parsed_operations = list(
-                    map(
-                        get_dict_parsed_operation,
-                        list_items_operations))
+            list_dicts_parsed_operations = m_common_functions.get_list_map(
+                    iterable_items=list_items_operations,
+                    function_map=get_dict_parsed_operation)
 
-            list_dicts_parsed_inner_definitions = list(
-                    map(
-                        get_dict_parsed_definition,
-                        list_items_inner_definitions))
+            list_dicts_parsed_inner_definitions = m_common_functions.get_list_map(
+                    iterable_items=list_items_inner_definitions,
+                    function_map=get_dict_parsed_definition)
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,

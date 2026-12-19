@@ -12,6 +12,16 @@ KEY_INDEX_LINE = "index_line"
 KEY_LIST_TOKENS = "list_tokens"
 
 
+def get_list_map(
+    iterable_items:typing.Iterable,
+    function_map:typing.Callable[[typing.Any], typing.Any]):
+
+    return list(
+        map(
+            function_map,
+            iterable_items))
+
+
 def get_tuple_lists_partition(
     list_items:typing.List,
     function_separate:typing.Callable[[typing.Any], bool]):
