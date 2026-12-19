@@ -59,7 +59,7 @@ def get_text_python_definition(
                     text_input] \
                 + m_common_functions.get_list_map(
                     iterable_items=dict_function \
-                        [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS],
+                        [m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS],
                     function_map=get_text_expression))
 
         return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -180,7 +180,7 @@ def get_text_python_definition(
             [m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE]
 
         list_dicts_members = dict_definition \
-            [m_shared.Definition_datastructure.KEY_ARRAY_DICTS_MEMBERS]
+            [m_shared.Definition_datastructure.KEY_LIST_DICTS_MEMBERS]
 
         def get_text_argument_constructor(
             dict_member:typing.Dict):
@@ -277,15 +277,15 @@ def get_text_python_definition(
                                 [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
-                            [m_shared.Definition_function.KEY_ARRAY_DICTS_ARGUMENTS])) \
+                            [m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS])) \
             + "):\n\n" \
             + get_text_python_section(
                 dict_definition \
-                    [m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS]) \
+                    [m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS]) \
             + get_text_operations(
                 text_input=TEXT_INPUT,
                 list_dicts_operations=dict_definition \
-                    [m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS],
+                    [m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS],
                 bool_allow_memory_write=True)
 
         return "def " \

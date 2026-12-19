@@ -25,16 +25,16 @@ class Import:
 class Definition_datastructure:
 
     KEY_TEXT_NAME_DATASTRUCTURE = "name_datastructure"
-    KEY_ARRAY_DICTS_MEMBERS = "members"
+    KEY_LIST_DICTS_MEMBERS = "members"
 
 
 class Definition_function:
 
     KEY_TEXT_TYPE_FUNCTION = "type_function"
     KEY_TEXT_NAME_FUNCTION = "name_function"
-    KEY_ARRAY_DICTS_ARGUMENTS = "arguments"
-    KEY_ARRAY_DICTS_OPERATIONS = "operations"
-    KEY_ARRAY_DICTS_INNER_DEFINITIONS = "inner_definitions"
+    KEY_LIST_DICTS_ARGUMENTS = "arguments"
+    KEY_LIST_DICTS_OPERATIONS = "operations"
+    KEY_LIST_DICTS_INNER_DEFINITIONS = "inner_definitions"
 
 
 class Argument:
@@ -46,7 +46,7 @@ class Argument:
 class Function_reference:
 
     KEY_NAME_FUNCTION = "name_function"
-    KEY_ARRAY_OBJECTS_ARGUMENTS = "arguments"
+    KEY_LIST_OBJECTS_ARGUMENTS = "arguments"
 
 
 class Memory_write:

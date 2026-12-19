@@ -77,7 +77,7 @@ def get_list_data_parsed_minim(
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
                 m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
-                m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS: list_dicts_arguments}
+                m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS: list_dicts_arguments}
 
         def get_dict_parsed_expression(
             token:typing.Union[str, typing.List]):
@@ -140,7 +140,7 @@ def get_list_data_parsed_minim(
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE,
                 m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE: text_name_datastructure,
-                m_shared.Definition_datastructure.KEY_ARRAY_DICTS_MEMBERS: list_dicts_members}
+                m_shared.Definition_datastructure.KEY_LIST_DICTS_MEMBERS: list_dicts_members}
 
         def get_dict_definition_function():
 
@@ -203,9 +203,9 @@ def get_list_data_parsed_minim(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_FUNCTION,
                 m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION: text_type_function,
                 m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION: text_name_function,
-                m_shared.Definition_function.KEY_ARRAY_DICTS_ARGUMENTS: list_dicts_arguments,
-                m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS: list_dicts_parsed_operations,
-                m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
+                m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS: list_dicts_arguments,
+                m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS: list_dicts_parsed_operations,
+                m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
         return {
             KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
