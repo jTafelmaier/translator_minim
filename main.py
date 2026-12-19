@@ -21,11 +21,11 @@ def main():
             + name_file \
             + ".minim"
 
-        with open(path_in, "r", encoding="utf-8") as file_ll:
-            text_ll = file_ll \
+        with open(path_in, "r", encoding="utf-8") as file_minim:
+            text_minim = file_minim \
                 .read()
 
-        text_python_main = m_translator_minim_to_python.get_text_python(text_ll)
+        text_python_main = m_translator_minim_to_python.get_text_python(text_minim)
 
         with open(PATH_DIRECTORY_OUT + name_file + ".py", "w", encoding="utf-8") as file_python:
             file_python \

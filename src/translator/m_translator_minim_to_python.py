@@ -11,7 +11,7 @@ from src.translator import m_write_python
 
 
 def get_text_python(
-    text_ll:str):
+    text_minim:str):
 
     def save_json(
         name_file:str,
@@ -24,16 +24,16 @@ def get_text_python(
                     indent=4,
                     ensure_ascii=False))
 
-    item_blocks = m_common_functions.get_item_tokens(text_ll)
+    item_blocks = m_common_functions.get_item_tokens(text_minim)
 
     # save_json(
-    #         name_file="ll_tokens.json",
+    #         name_file="tokens_minim.json",
     #         item_json=item_blocks)
 
-    list_data = m_read_minim.get_list_data_parsed_ll(item_blocks)
+    list_data = m_read_minim.get_list_data_parsed_minim(item_blocks)
 
     # save_json(
-    #         name_file="ll_data.json",
+    #         name_file="data_minim.json",
     #         item_json=list_data)
 
     return m_write_python.get_text_python_file(list_data)

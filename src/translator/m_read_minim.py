@@ -10,7 +10,7 @@ from src.auxiliary import m_shared
 
 
 
-def get_list_data_parsed_ll(
+def get_list_data_parsed_minim(
     list_file:typing.List):
 
     KEYWORD_IMPORT = "IMPORT"
