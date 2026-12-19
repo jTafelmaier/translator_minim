@@ -89,6 +89,11 @@ def get_text_python_definition(
 
         def get_text_function_reference():
 
+            if len(dict_expression[m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS]) == 0:
+                return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + dict_expression \
+                        [m_shared.Function_reference.KEY_NAME_FUNCTION]
+
             TEXT_VAR_FUNCTION_REFERENCE = "x"
 
             return "lambda " \
@@ -106,7 +111,6 @@ def get_text_python_definition(
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
-    # TODO move above
     def get_text_operations(
         text_input:str,
         list_dicts_operations:typing.List,
