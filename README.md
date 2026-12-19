@@ -62,7 +62,7 @@ DATA PERSON_FINANCES
     - INTEGER debt
 
 
-WHERE ANY Main
+WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     | Split "; "
     | Map GetDataFinances
@@ -77,19 +77,19 @@ WHERE ANY Main
     | ToText
     | WriteToConsoleAs [Wrap "Average debt: " "€"]
 
-    WHERE TEXT GetDataFinances
+    WHERE GetDataFinances
         | Split ", "
         | Person_Finances [AtIndex 0] GetSavings GetDebt
 
-        WHERE LIST GetSavings
+        WHERE GetSavings
             | AtIndex 1
             | ToInteger
 
-        WHERE LIST GetDebt
+        WHERE GetDebt
             | AtIndex 2
             | ToInteger
 
-    WHERE LIST GetAverage
+    WHERE GetAverage
         | Sum
         | DivideFloat [input | Length]
 ```
