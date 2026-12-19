@@ -16,7 +16,7 @@ def get_list_data_parsed_minim(
     KEYWORD_IMPORT = "IMPORT"
     KEYWORD_DEFINITION_FUNCTION = "WHERE"
     KEYWORD_DEFINITION_DATASTRUCTURE = "DATA"
-    KEYWORD_FUNCTION_CALL = "|"
+    KEYWORD_FUNCTION_APPLICATION = "|"
     KEYWORD_MEMORY_WRITE = "+"
 
     def is_not_import(
@@ -92,11 +92,11 @@ def get_list_data_parsed_minim(
                 return get_dict_parsed_function(token)
             elif text_token_first[0].islower():
                 # TODO refactor? potential duplicate
-                list_function_calls = m_common_functions.get_list_map(
+                list_dicts_function_applications = m_common_functions.get_list_map(
                         iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
                                     list_input=token[1:],
-                                    function_start_new_list=lambda x: x == KEYWORD_FUNCTION_CALL,
+                                    function_start_new_list=lambda x: x == KEYWORD_FUNCTION_APPLICATION,
                                     bool_include_split_item=False)) \
                             [1:],
                         function_map=get_dict_parsed_function)
@@ -104,7 +104,7 @@ def get_list_data_parsed_minim(
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
                     m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first,
-                    m_shared.Memory_read.KEY_OPERATIONS: list_function_calls}
+                    m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: list_dicts_function_applications}
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
@@ -153,7 +153,7 @@ def get_list_data_parsed_minim(
                 return item_block \
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [0] \
-                    == KEYWORD_FUNCTION_CALL
+                    == KEYWORD_FUNCTION_APPLICATION
 
             def is_not_operation(
                 item_block:typing.Union[typing.Dict, typing.List]):
@@ -167,7 +167,7 @@ def get_list_data_parsed_minim(
                     [m_common_functions.KEY_LIST_TOKENS]
 
                 return {
-                    KEYWORD_FUNCTION_CALL: get_dict_parsed_function,
+                    KEYWORD_FUNCTION_APPLICATION: get_dict_parsed_function,
                     KEYWORD_MEMORY_WRITE: get_dict_parsed_memory_write} \
                     [list_tokens[0]] \
                     (list_tokens[1:])

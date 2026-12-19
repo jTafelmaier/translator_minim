@@ -57,7 +57,7 @@ class Memory_write:
 class Memory_read:
 
     KEY_TEXT_KEY_MEMORY = "key_memory_read"
-    KEY_OPERATIONS = "key_operations"
+    KEY_LIST_DICTS_FUNCTION_APPLICATIONS = "function_applications"
 
 
 class Literal:

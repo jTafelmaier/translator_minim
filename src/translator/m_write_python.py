@@ -84,7 +84,7 @@ def get_text_python_definition(
                         + dict_expression \
                             [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY],
                     list_dicts_operations=dict_expression \
-                        [m_shared.Memory_read.KEY_OPERATIONS],
+                        [m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS],
                     bool_allow_memory_write=False)
 
         def get_text_function_reference():
@@ -106,6 +106,7 @@ def get_text_python_definition(
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
+    # TODO move above
     def get_text_operations(
         text_input:str,
         list_dicts_operations:typing.List,
