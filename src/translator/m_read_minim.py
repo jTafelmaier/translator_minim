@@ -91,7 +91,6 @@ def get_list_data_parsed_minim(
             if text_token_first[0].isupper():
                 return get_dict_parsed_function(token)
             elif text_token_first[0].islower():
-                # TODO refactor? potential duplicate
                 list_dicts_function_applications = m_common_functions.get_list_map(
                         iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
@@ -131,7 +130,6 @@ def get_list_data_parsed_minim(
             text_name_datastructure = get_list_tokens_first() \
                 [1]
 
-            # TODO refactor: duplicate
             list_dicts_members = m_common_functions.get_list_map(
                     iterable_items=list_definition \
                         [1:],
