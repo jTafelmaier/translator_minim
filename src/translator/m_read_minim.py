@@ -153,7 +153,9 @@ def get_list_data_parsed_minim(
                 return item_block \
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [0] \
-                    == KEYWORD_FUNCTION_APPLICATION
+                    in {
+                        KEYWORD_FUNCTION_APPLICATION,
+                        KEYWORD_MEMORY_WRITE}
 
             def is_not_operation(
                 item_block:typing.Union[typing.Dict, typing.List]):
