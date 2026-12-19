@@ -195,6 +195,24 @@ def np_Split(
         .split(text_separator)
 
 
+def np_LeftOf(
+    text_input:str,
+    text_separator:str):
+
+    return text_input \
+        .partition(text_separator) \
+        [0]
+
+
+def np_RightOf(
+    text_input:str,
+    text_separator:str):
+
+    return text_input \
+        .rpartition(text_separator) \
+        [-1]
+
+
 def np_WriteToConsoleAs(
     item_input:typing.Any,
     function:typing.Callable[[typing.Any], str]):
