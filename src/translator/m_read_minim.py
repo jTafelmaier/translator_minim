@@ -56,10 +56,10 @@ def get_list_data_parsed_ll(
             text_name = list_tokens \
                 [0]
 
-            list_dicts_arguments = list(
-                    map(
-                        get_dict_parsed_expression,
-                        list_tokens[1:]))
+            list_dicts_arguments = m_common_functions.get_list_map(
+                    iterable_items=list_tokens \
+                        [1:],
+                    function_map=get_dict_parsed_expression)
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
@@ -79,20 +79,19 @@ def get_list_data_parsed_ll(
                 return get_dict_parsed_function(token)
             elif text_token_first[0].islower():
                 # TODO refactor? potential duplicate
-                list_operations = list(
-                        map(
-                            get_dict_parsed_function,
-                            list(
+                list_function_calls = m_common_functions.get_list_map(
+                        iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
                                     list_input=token[1:],
                                     function_start_new_list=lambda x: x == KEYWORD_FUNCTION_CALL,
                                     bool_include_split_item=False)) \
-                                [1:]))
+                            [1:],
+                        function_map=get_dict_parsed_function)
 
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
                     m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first,
-                    m_shared.Memory_read.KEY_OPERATIONS: list_operations}
+                    m_shared.Memory_read.KEY_OPERATIONS: list_function_calls}
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
@@ -119,11 +118,11 @@ def get_list_data_parsed_ll(
             text_name_datastructure = get_list_tokens_first() \
                 [1]
 
-            list_dicts_members = list(
-                    map(
-                        get_dict_parsed_argument,
-                        item_definition \
-                            [1:]))
+            # TODO refactor: duplicate
+            list_dicts_members = m_common_functions.get_list_map(
+                    iterable_items=item_definition \
+                        [1:],
+                    function_map=get_dict_parsed_argument)
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE,

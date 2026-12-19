@@ -57,11 +57,10 @@ def get_text_python_definition(
             .join(
                 [
                     text_input] \
-                + list(
-                    map(
-                        get_text_expression,
-                        dict_function \
-                            [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS])))
+                + m_common_functions.get_list_map(
+                    iterable_items=dict_function \
+                        [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS],
+                    function_map=get_text_expression))
 
         return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
             + dict_function \
@@ -161,10 +160,9 @@ def get_text_python_definition(
                 + get_text_type_python(dict_argument \
                     [m_shared.Argument.KEY_TEXT_TYPE])
 
-        return list(
-                map(
-                    get_text_variable_definitions,
-                    list_dicts_arguments))
+        return m_common_functions.get_list_map(
+                iterable_items=list_dicts_arguments,
+                function_map=get_text_variable_definitions)
 
     def get_text_python_import():
 
@@ -232,10 +230,9 @@ def get_text_python_definition(
                 [
                     TEXT_INPUT \
                         + ":typing.Any"] \
-                + list(
-                    map(
-                        get_text_argument_constructor,
-                        list_dicts_members))) \
+                + m_common_functions.get_list_map(
+                    iterable_items=list_dicts_members,
+                    function_map=get_text_argument_constructor)) \
             + "):\n\n" \
             + "return " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -269,19 +266,14 @@ def get_text_python_definition(
 
     def get_text_python_definition_function():
 
-        text_name_function = dict_definition \
-            [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
-
-        text_type_python = get_text_type_python(
-                dict_definition
-                    [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])
-
         text_body = ",\n" \
             .join(
                 [
                     TEXT_INPUT
                         + ":"
-                        + text_type_python] \
+                        + get_text_type_python(
+                            dict_definition
+                                [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
                             [m_shared.Definition_function.KEY_ARRAY_DICTS_ARGUMENTS])) \
@@ -297,7 +289,8 @@ def get_text_python_definition(
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + text_name_function \
+            + dict_definition \
+                [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION] \
             + "(\n" \
             + m_common_functions.get_text_indented_one_level(text_body)
 
