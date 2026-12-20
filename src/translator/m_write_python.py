@@ -239,7 +239,6 @@ def get_text_python_definition(
 
             text_python_finished_expressions = ""
 
-            # TODO refactor
             for dict_operation in dict_definition[m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS]:
 
                 if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
