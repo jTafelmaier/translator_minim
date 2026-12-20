@@ -56,35 +56,41 @@ x | ToTuple2 f1 f2
 
 #### Program example:
 ```bash
-WHERE ANY Main
-    | To "€20, €40, €10, €40, "
-    | Replace "€" ""
-    | Split ", "
-    | Filter IsNotEmpty
-    | Map ToInteger
-    | GetStatistics
-    | Average
+DATA PERSON_FINANCES
+    - TEXT name
+    - INTEGER savings
+    - INTEGER debt
+
+
+WHERE Main
+    | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
+    | Split "; "
+    | Map GetDataFinances
+    + list_finances
+    | Map Savings
+    | GetAverage
     | ToText
-    | WriteToConsoleAs [Wrap "Average price: " "€"]
+    | WriteToConsoleAs [Wrap "Average savings: " "€"]
+    | StartFrom list_finances
+    | Map Debt
+    | GetAverage
+    | ToText
+    | WriteToConsoleAs [Wrap "Average debt: " "€"]
 
-    WHERE TEXT IsNotEmpty
-        | Length
-        | GreaterThan 0
+    WHERE GetDataFinances
+        | Split ", "
+        | Person_Finances [AtIndex 0] GetSavings GetDebt
 
+        WHERE GetSavings
+            | AtIndex 1
+            | ToInteger
 
-DATA STATISTICS
-    - INTEGER count
-    - INTEGER average
+        WHERE GetDebt
+            | AtIndex 2
+            | ToInteger
 
-
-WHERE LIST[INTEGER] GetStatistics
-    | Statistics Length GetAverage
-
-    WHERE LIST[INTEGER] GetAverage
-        | Length
-        + countItems
-        | To input
+    WHERE GetAverage
         | Sum
-        | DivideFloat countItems
+        | DivideFloat [input | Length]
 ```
 

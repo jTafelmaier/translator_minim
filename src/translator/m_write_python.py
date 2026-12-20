@@ -57,11 +57,10 @@ def get_text_python_definition(
             .join(
                 [
                     text_input] \
-                + list(
-                    map(
-                        get_text_expression,
-                        dict_function \
-                            [m_shared.Function_reference.KEY_ARRAY_OBJECTS_ARGUMENTS])))
+                + m_common_functions.get_list_map(
+                    iterable_items=dict_function \
+                        [m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS],
+                    function_map=get_text_expression))
 
         return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
             + dict_function \
@@ -80,11 +79,23 @@ def get_text_python_definition(
 
         def get_text_memory_read():
 
-            return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+            text_python_current_expression = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                 + dict_expression \
                     [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY]
 
+            for dict_operation in dict_expression[m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS]:
+                text_python_current_expression = get_text_function_call(
+                        text_input=text_python_current_expression,
+                        dict_function=dict_operation)
+
+            return text_python_current_expression
+
         def get_text_function_reference():
+
+            if len(dict_expression[m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS]) == 0:
+                return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                    + dict_expression \
+                        [m_shared.Function_reference.KEY_NAME_FUNCTION]
 
             TEXT_VAR_FUNCTION_REFERENCE = "x"
 
@@ -103,59 +114,22 @@ def get_text_python_definition(
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
 
-    def get_text_operations():
-
-        list_dicts_operations = dict_definition \
-            [m_shared.Definition_function.KEY_ARRAY_DICTS_OPERATIONS]
-
-        text_python_current_expression = TEXT_INPUT
-
-        text_python_finished_expressions = ""
-
-        # TODO refactor
-        for dict_operation in list_dicts_operations:
-
-            if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
-
-                text_key_memory = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                    + dict_operation \
-                        [m_shared.Memory_write.KEY_TEXT_KEY_MEMORY]
-
-                text_python_finished_expressions = text_python_finished_expressions \
-                    + text_key_memory \
-                    + " = " \
-                    + text_python_current_expression \
-                    + "\n\n"
-
-                text_python_current_expression = text_key_memory
-
-            else:
-                text_python_current_expression = get_text_function_call(
-                        text_input=text_python_current_expression,
-                        dict_function=dict_operation)
-
-        return text_python_finished_expressions \
-            + "return " \
-            + text_python_current_expression
-
     def get_list_text_variable_definitions_parsed(
-        list_lists_tokens_arguments:typing.List[typing.List]):
+        list_dicts_arguments:typing.List[typing.List]):
 
         def get_text_variable_definitions(
-            list_tokens:typing.List):
-
-            text_type_in, \
-            text_name_member = list_tokens
+            dict_argument:typing.Dict):
 
             return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + text_name_member \
+                + dict_argument \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
                 + ":" \
-                + get_text_type_python(text_type_in)
+                + get_text_type_python(dict_argument \
+                    [m_shared.Argument.KEY_TEXT_TYPE])
 
-        return list(
-                map(
-                    get_text_variable_definitions,
-                    list_lists_tokens_arguments))
+        return m_common_functions.get_list_map(
+                iterable_items=list_dicts_arguments,
+                function_map=get_text_variable_definitions)
 
     def get_text_python_import():
 
@@ -171,14 +145,36 @@ def get_text_python_definition(
         text_name_class = dict_definition \
             [m_shared.Definition_datastructure.KEY_TEXT_NAME_DATASTRUCTURE]
 
-        list_lists_tokens_members = dict_definition \
-            [m_shared.Definition_datastructure.KEY_ARRAY_ARRAYS_TOKENS_MEMBERS]
+        list_dicts_members = dict_definition \
+            [m_shared.Definition_datastructure.KEY_LIST_DICTS_MEMBERS]
+
+        def get_text_argument_constructor(
+            dict_member:typing.Dict):
+
+            return TEXT_FUNCTION \
+                + dict_member \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
+                + ":typing.Callable[[typing.Any], " \
+                + get_text_type_python(
+                    dict_member \
+                        [m_shared.Argument.KEY_TEXT_TYPE]) \
+                + "]"
+
+        def get_text_function_call_constructor(
+            dict_member:typing.Dict):
+
+            return TEXT_FUNCTION \
+                + dict_member \
+                    [m_shared.Argument.KEY_TEXT_NAME] \
+                + "(" \
+                + TEXT_INPUT \
+                + ")"
 
         def get_text_function_member_access(
-            list_tokens_member:typing.List):
+            dict_member:typing.Dict):
 
-            _, \
-            text_name_member = list_tokens_member
+            text_name_member = dict_member \
+                [m_shared.Argument.KEY_TEXT_NAME]
 
             return "def " \
                 + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -192,43 +188,18 @@ def get_text_python_definition(
                     + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
                     + text_name_member)
 
-        def get_text_argument_constructor(
-            list_tokens_member:typing.List):
-
-            text_type_member, \
-            text_name_member = list_tokens_member
-
-            return TEXT_FUNCTION \
-                + text_name_member \
-                + ":typing.Callable[[typing.Any], " \
-                + get_text_type_python(text_type_member) \
-                + "]"
-
-        def get_text_function_call_constructor(
-            list_tokens_member:typing.List):
-
-            text_type_member, \
-            text_name_member = list_tokens_member
-
-            return TEXT_FUNCTION \
-                + text_name_member \
-                + "(" \
-                + TEXT_INPUT \
-                + ")"
-
         text_members = "\n" \
             .join(
-                get_list_text_variable_definitions_parsed(list_lists_tokens_members))
+                get_list_text_variable_definitions_parsed(list_dicts_members))
 
         text_constructor = ",\n" \
             .join(
                 [
                     TEXT_INPUT \
                         + ":typing.Any"] \
-                + list(
-                    map(
-                        get_text_argument_constructor,
-                        list_lists_tokens_members))) \
+                + m_common_functions.get_list_map(
+                    iterable_items=list_dicts_members,
+                    function_map=get_text_argument_constructor)) \
             + "):\n\n" \
             + "return " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
@@ -239,7 +210,7 @@ def get_text_python_definition(
                     .join(
                         map(
                         get_text_function_call_constructor,
-                        list_lists_tokens_members)) \
+                        list_dicts_members)) \
                 + ")")
 
         return "@dataclasses.dataclass()\nclass " \
@@ -258,35 +229,57 @@ def get_text_python_definition(
                 .join(
                     map(
                         get_text_function_member_access,
-                        list_lists_tokens_members))
+                        list_dicts_members))
 
     def get_text_python_definition_function():
 
-        text_name_function = dict_definition \
-            [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
+        def get_text_operations():
 
-        text_type_python = get_text_type_python(
-                dict_definition
-                    [m_shared.Definition_function.KEY_TEXT_TYPE_FUNCTION])
+            text_python_current_expression = TEXT_INPUT
+
+            text_python_finished_expressions = ""
+
+            for dict_operation in dict_definition[m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS]:
+
+                if dict_operation[m_shared.Object_variable.KEY_TEXT_CATEGORY] == m_shared.KEY_CATEGORY_MEMORY_WRITE:
+                    text_key_memory = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                        + dict_operation \
+                            [m_shared.Memory_write.KEY_TEXT_KEY_MEMORY]
+
+                    text_python_finished_expressions = text_python_finished_expressions \
+                        + text_key_memory \
+                        + " = " \
+                        + text_python_current_expression \
+                        + "\n\n"
+
+                    text_python_current_expression = text_key_memory
+
+                else:
+                    text_python_current_expression = get_text_function_call(
+                            text_input=text_python_current_expression,
+                            dict_function=dict_operation)
+
+            return text_python_finished_expressions \
+                + "return " \
+                + text_python_current_expression
 
         text_body = ",\n" \
             .join(
                 [
-                    TEXT_INPUT
-                        + ":"
-                        + text_type_python] \
+                    TEXT_INPUT] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
-                            [m_shared.Definition_function.KEY_ARRAY_ARRAYS_TOKENS_ARGUMENTS])) \
+                            [m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS])) \
             + "):\n\n" \
             + get_text_python_section(
                 dict_definition \
-                    [m_shared.Definition_function.KEY_ARRAY_DICTS_INNER_DEFINITIONS]) \
+                    [m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS]) \
             + get_text_operations()
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + text_name_function \
+            + dict_definition \
+                [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION] \
             + "(\n" \
             + m_common_functions.get_text_indented_one_level(text_body)
 

@@ -11,7 +11,7 @@ def np_Unchanged(
     return item_input
 
 
-def np_To(
+def np_StartFrom(
     item_input:typing.Any,
     item_other:typing.Any):
 
@@ -193,6 +193,24 @@ def np_Split(
 
     return text_input \
         .split(text_separator)
+
+
+def np_LeftOf(
+    text_input:str,
+    text_separator:str):
+
+    return text_input \
+        .partition(text_separator) \
+        [0]
+
+
+def np_RightOf(
+    text_input:str,
+    text_separator:str):
+
+    return text_input \
+        .rpartition(text_separator) \
+        [-1]
 
 
 def np_WriteToConsoleAs(

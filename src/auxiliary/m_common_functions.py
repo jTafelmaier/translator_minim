@@ -12,6 +12,16 @@ KEY_INDEX_LINE = "index_line"
 KEY_LIST_TOKENS = "list_tokens"
 
 
+def get_list_map(
+    iterable_items:typing.Iterable,
+    function_map:typing.Callable[[typing.Any], typing.Any]):
+
+    return list(
+        map(
+            function_map,
+            iterable_items))
+
+
 def get_tuple_lists_partition(
     list_items:typing.List,
     function_separate:typing.Callable[[typing.Any], bool]):
@@ -36,20 +46,37 @@ def get_tuple_lists_partition(
         list(iterator_texts))
 
 
+def get_pair_lists_partition(
+    list_items:typing.List,
+    function_begin_second:typing.Callable[[typing.Any], bool]):
+
+    tuple_separate = get_tuple_lists_partition(
+            list_items=list_items,
+            function_separate=function_begin_second)
+
+    return (
+        tuple_separate[0],
+        tuple_separate[1] \
+            + tuple_separate[2])
+
+
 def get_iterator_lists_split(
     list_input:typing.List,
-    function_start_new_list:typing.Callable[[typing.Any], bool]):
+    function_start_new_list:typing.Callable[[typing.Any], bool],
+    bool_include_split_item:bool = True):
 
     list_partition = []
 
     for item in list_input:
+        bool_new_list = function_start_new_list(item)
 
-        if function_start_new_list(item):
+        if bool_new_list:
             yield list_partition
             list_partition = []
 
-        list_partition \
-            .append(item)
+        if not bool_new_list or bool_include_split_item:
+            list_partition \
+                .append(item)
 
     yield list_partition
 
@@ -108,28 +135,6 @@ def get_item_tokens(
                 raise m_shared.LanguageViolation(
                         index_line=index_line,
                         text="String not terminated.")
-
-        def get_list_process_comments(
-            iterable_tokens:typing.Iterable):
-
-            list_return = []
-            token_last = ""
-
-            for token in iterable_tokens:
-                if token == "#":
-                    if token_last == " ":
-                        del list_return[-1]
-                        break
-                    else:
-                        raise m_shared.LanguageViolation(
-                            index_line=index_line,
-                            text="No whitespace before comment.")
-                list_return \
-                    .append(token)
-
-                token_last = token
-
-            return list_return
 
         def get_iterator_process_brackets(
             iterable_tokens:typing.Iterable[typing.Union[str, typing.Tuple[str]]]):
@@ -198,8 +203,7 @@ def get_item_tokens(
 
         return list(
                 get_iterator_tokens(
-                    get_list_process_comments(
-                        get_iterator_process_texts(text_line))))
+                    get_iterator_process_texts(text_line)))
 
     def get_list_or_dict_tokens_section(
         list_pairs_lines:typing.List[typing.Tuple[int, str]]):

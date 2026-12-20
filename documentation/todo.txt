@@ -23,13 +23,8 @@ Execution speed features:
 
 
 Editor support features:
-- language server for minim
 - perhaps prohibit clashing variable names
 - perhaps show argument names when multiple arguments passed
-
-
-Refactor, in order:
-- json structure
 
 
 OTHER IDEAS
