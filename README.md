@@ -91,6 +91,6 @@ WHERE Main
 
     WHERE GetAverage
         | Sum
-        | DivideFloat [input | Length]
+        | DivideDecimal [input | Length]
 ```
 

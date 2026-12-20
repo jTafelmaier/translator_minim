@@ -107,7 +107,7 @@ def np_Minus(
         - int_arg
 
 
-def np_DivideFloat(
+def np_DivideDecimal(
     int_input:int,
     int_arg:int):
 
