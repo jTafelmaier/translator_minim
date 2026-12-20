@@ -17,7 +17,7 @@ def get_text_python_definition(
 
     TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "np_"
     TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-        + "input"
+        + "Input"
     TEXT_FUNCTION = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
         + "function_"
 

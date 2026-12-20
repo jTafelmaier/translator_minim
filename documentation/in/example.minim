@@ -3,9 +3,9 @@
 
 
 DATA PERSON_FINANCES
-    - TEXT #name
-    - INTEGER #savings
-    - INTEGER #debt
+    - TEXT #Name
+    - INTEGER #Savings
+    - INTEGER #Debt
 
 
 WHERE Main
@@ -13,6 +13,7 @@ WHERE Main
     | Split "; "
     | Map [Split ", "]
     | Map [Person_Finances [AtIndex 0] GetSavings GetDebt]
+    + #List_finances
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
@@ -25,12 +26,11 @@ WHERE Main
         | ToInteger
 
     WHERE MessageAverage
-        - FUNCTION #f
-        - TEXT #text_prefix
-        | Map #f
-        + #list_mapped
+        - FUNCTION #F
+        - TEXT #Text_prefix
+        | Map #F
         | Sum
-        | DivideDecimal [#list_mapped | Length]
+        | DivideDecimal [#Input | Length]
         | ToText
-        | AddLeft #text_prefix
+        | AddLeft #Text_prefix
 
