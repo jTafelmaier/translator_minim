@@ -18,6 +18,7 @@ def get_list_data_parsed_minim(
     KEYWORD_DEFINITION_DATASTRUCTURE = "DATA"
     KEYWORD_FUNCTION_APPLICATION = "|"
     KEYWORD_MEMORY_WRITE = "+"
+    KEYWORD_MEMORY_LOCATION = "#"
 
     def is_not_import(
         item_file:typing.Union[typing.Dict, typing.List]):
@@ -55,7 +56,7 @@ def get_list_data_parsed_minim(
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_ARGUMENT,
-                m_shared.Argument.KEY_TEXT_NAME: text_name,
+                m_shared.Argument.KEY_TEXT_NAME: text_name[1:],
                 m_shared.Argument.KEY_TEXT_TYPE: text_type}
 
         def get_dict_parsed_function(
@@ -90,7 +91,7 @@ def get_list_data_parsed_minim(
 
             if text_token_first[0].isupper():
                 return get_dict_parsed_function(token)
-            elif text_token_first[0].islower():
+            elif text_token_first[0] == KEYWORD_MEMORY_LOCATION:
                 list_dicts_function_applications = m_common_functions.get_list_map(
                         iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
@@ -102,7 +103,7 @@ def get_list_data_parsed_minim(
 
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
-                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first,
+                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first[1:],
                     m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: list_dicts_function_applications}
             else:
                 return {
@@ -113,7 +114,8 @@ def get_list_data_parsed_minim(
             list_tokens:typing.List[str]):
 
             text_key_memory = list_tokens \
-                [0]
+                [0] \
+                [1:]
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_WRITE,

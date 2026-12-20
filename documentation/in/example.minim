@@ -3,9 +3,9 @@
 
 
 DATA PERSON_FINANCES
-    - TEXT name
-    - INTEGER savings
-    - INTEGER debt
+    - TEXT #name
+    - INTEGER #savings
+    - INTEGER #debt
 
 
 WHERE Main
@@ -25,12 +25,12 @@ WHERE Main
         | ToInteger
 
     WHERE MessageAverage
-        - FUNCTION f
-        - TEXT text_prefix
-        | Map f
-        + list_mapped
+        - FUNCTION #f
+        - TEXT #text_prefix
+        | Map #f
+        + #list_mapped
         | Sum
-        | DivideDecimal [list_mapped | Length]
+        | DivideDecimal [#list_mapped | Length]
         | ToText
-        | AddLeft text_prefix
+        | AddLeft #text_prefix
 
