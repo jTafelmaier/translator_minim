@@ -2,12 +2,6 @@
 
 
 
-DATA PERSON_FINANCES
-    - TEXT #Name
-    - INTEGER #Savings
-    - INTEGER #Debt
-
-
 WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     + #Text_raw
@@ -16,6 +10,11 @@ WHERE Main
     | Map [Person_Finances [AtIndex 0] [GetIntAtIndex 1] [GetIntAtIndex 2]]
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
+
+    WHERE PERSON_FINANCES
+        - TEXT #Name
+        - INTEGER #Savings
+        - INTEGER #Debt
 
     WHERE GetIntAtIndex
         - INTEGER #Index

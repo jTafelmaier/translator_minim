@@ -14,8 +14,6 @@ def get_list_data_parsed_minim(
     list_file:typing.List):
 
     KEYWORD_IMPORT = "IMPORT"
-    KEYWORD_DEFINITION_FUNCTION = "WHERE"
-    KEYWORD_DEFINITION_DATASTRUCTURE = "DATA"
     KEYWORD_FUNCTION_APPLICATION = "|"
     KEYWORD_MEMORY_WRITE = "+"
     KEYWORD_MEMORY_LOCATION = "#"
@@ -207,11 +205,10 @@ def get_list_data_parsed_minim(
                 m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS: list_dicts_parsed_operations,
                 m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
-        return {
-            KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
-            KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
-            [get_list_tokens_first()[0]] \
-            ()
+        if get_list_tokens_first()[1].isupper():
+            return get_dict_definition_datastructure()
+        else:
+            return get_dict_definition_function()
 
     list_items_imports, \
     list_items_definitions = m_common_functions.get_pair_lists_partition(
