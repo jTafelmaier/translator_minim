@@ -33,7 +33,8 @@ def get_text_python_definition(
                 "INTEGER": "int",
                 "DECIMAL": "float",
                 "TEXT": "str",
-                "LIST": "typing.List"} \
+                "LIST": "typing.List",
+                "FUNCTION": "typing.Callable"} \
                 [text_type_minim]
 
         if isinstance(item_type_minim, list):
