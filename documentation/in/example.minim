@@ -11,31 +11,26 @@ DATA PERSON_FINANCES
 WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     | Split "; "
-    | Map GetDataFinances
-    + list_finances
-    | Map Savings
-    | GetAverage
-    | ToText
-    | WriteToConsoleAs [Wrap "Average savings: " "€"]
-    | StartFrom list_finances
-    | Map Debt
-    | GetAverage
-    | ToText
-    | WriteToConsoleAs [Wrap "Average debt: " "€"]
+    | Map [Split ", "]
+    | Map [Person_Finances [AtIndex 0] GetSavings GetDebt]
+    | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
+    | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
-    WHERE GetDataFinances
-        | Split ", "
-        | Person_Finances [AtIndex 0] GetSavings GetDebt
+    WHERE GetSavings
+        | AtIndex 1
+        | ToInteger
 
-        WHERE GetSavings
-            | AtIndex 1
-            | ToInteger
+    WHERE GetDebt
+        | AtIndex 2
+        | ToInteger
 
-        WHERE GetDebt
-            | AtIndex 2
-            | ToInteger
-
-    WHERE GetAverage
+    WHERE MessageAverage
+        - FUNCTION f
+        - TEXT text_prefix
+        | Map f
+        + list_mapped
         | Sum
-        | DivideDecimal [input | Length]
+        | DivideDecimal [list_mapped | Length]
+        | ToText
+        | AddLeft text_prefix
 
