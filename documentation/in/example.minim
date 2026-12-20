@@ -10,19 +10,16 @@ DATA PERSON_FINANCES
 
 WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
+    + #Text_raw
     | Split "; "
     | Map [Split ", "]
-    | Map [Person_Finances [AtIndex 0] GetSavings GetDebt]
-    + #List_finances
+    | Map [Person_Finances [AtIndex 0] [GetIntIndex 1] [GetIntIndex 2]]
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
-    WHERE GetSavings
-        | AtIndex 1
-        | ToInteger
-
-    WHERE GetDebt
-        | AtIndex 2
+    WHERE GetIntIndex
+        - INTEGER #Index
+        | AtIndex #Index
         | ToInteger
 
     WHERE MessageAverage
