@@ -13,11 +13,11 @@ WHERE Main
     + #Text_raw
     | Split "; "
     | Map [Split ", "]
-    | Map [Person_Finances [AtIndex 0] [GetIntIndex 1] [GetIntIndex 2]]
+    | Map [Person_Finances [AtIndex 0] [GetIntAtIndex 1] [GetIntAtIndex 2]]
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
-    WHERE GetIntIndex
+    WHERE GetIntAtIndex
         - INTEGER #Index
         | AtIndex #Index
         | ToInteger
