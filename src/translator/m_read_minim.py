@@ -107,11 +107,13 @@ def get_list_data_parsed_minim(
             elif text_token_first == KEYWORD_FUNCTION_CHAIN:
                 return get_dict_parsed_function_chain(token[1:])
             elif text_token_first[0] == KEYWORD_MEMORY_LOCATION:
+
+                # TODO refactor
                 list_dicts_function_references = m_common_functions.get_list_map(
                         iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
                                     list_input=token[1:],
-                                    function_start_new_list=lambda x: x == KEYWORD_FUNCTION_CHAIN,
+                                    function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
                                     bool_include_split_item=False)) \
                             [1:],
                         function_map=get_dict_parsed_function_reference)
