@@ -73,19 +73,24 @@ def get_list_data_parsed_minim(
                 m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
                 m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS: list_dicts_arguments}
 
+        def get_list_dicts_function_references(
+            list_tokens:typing.List):
+
+            return m_common_functions.get_list_map(
+                    iterable_items=list(
+                            m_common_functions.get_iterator_lists_split(
+                                list_input=list_tokens,
+                                function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
+                                bool_include_split_item=False)) \
+                        [1:],
+                    function_map=get_dict_parsed_function_reference)
+
         def get_dict_parsed_function_chain(
             list_tokens:typing.List):
 
-            list_dicts_function_references = m_common_functions.get_list_map(
-                    iterable_items=m_common_functions.get_iterator_lists_split(
-                        list_input=list_tokens,
-                        function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
-                        bool_include_split_item=False),
-                    function_map=get_dict_parsed_function_reference)
-
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION_CHAIN,
-                m_shared.Function_chain.KEY_LIST_DICTS_FUNCTION_REFERENCES: list_dicts_function_references}
+                m_shared.Function_chain.KEY_LIST_DICTS_FUNCTION_REFERENCES: get_list_dicts_function_references(list_tokens)}
 
         def get_dict_parsed_expression(
             token:typing.Union[str, typing.List]):
@@ -100,25 +105,15 @@ def get_list_data_parsed_minim(
 
             # TODO refactor?
             if text_token_first[0].isupper():
-                return get_dict_parsed_function_chain(list_tokens)
+                # TODO refactor?
+                return get_dict_parsed_function_chain([KEYWORD_FUNCTION_CHAIN] + list_tokens)
             elif text_token_first == KEYWORD_FUNCTION_CHAIN:
-                return get_dict_parsed_function_chain(list_tokens[1:])
+                return get_dict_parsed_function_chain(list_tokens)
             elif text_token_first[0] == KEYWORD_MEMORY_LOCATION:
-
-                # TODO refactor
-                list_dicts_function_references = m_common_functions.get_list_map(
-                        iterable_items=list(
-                                m_common_functions.get_iterator_lists_split(
-                                    list_input=list_tokens[1:],
-                                    function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
-                                    bool_include_split_item=False)) \
-                            [1:],
-                        function_map=get_dict_parsed_function_reference)
-
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
                     m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first[1:],
-                    m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: list_dicts_function_references}
+                    m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: get_list_dicts_function_references(list_tokens[1:])}
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
