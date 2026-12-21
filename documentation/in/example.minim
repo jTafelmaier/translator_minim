@@ -22,9 +22,9 @@ WHERE Main
         | ToInt
 
     WHERE MessageAverage
-        - FUNCTION #F
+        - FUNCTION #Fn
         - TEXT #Text_prefix
-        | Map #F
+        | Map #Fn
         | Sum
         | DivideDecimal [#Input | Length]
         | ToText
