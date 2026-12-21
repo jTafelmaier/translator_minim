@@ -74,12 +74,7 @@ def get_list_data_parsed_minim(
                 m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS: list_dicts_arguments}
 
         def get_dict_parsed_function_chain(
-            token:typing.Union[str, typing.List]):
-
-            if isinstance(token, list):
-                list_tokens = token
-            else:
-                list_tokens = [token]
+            list_tokens:typing.List):
 
             list_dicts_function_references = m_common_functions.get_list_map(
                     iterable_items=m_common_functions.get_iterator_lists_split(
@@ -96,23 +91,25 @@ def get_list_data_parsed_minim(
             token:typing.Union[str, typing.List]):
 
             if isinstance(token, list):
-                text_token_first = token \
-                    [0]
+                list_tokens = token
             else:
-                text_token_first = token
+                list_tokens = [token]
+
+            text_token_first = list_tokens \
+                [0]
 
             # TODO refactor?
             if text_token_first[0].isupper():
-                return get_dict_parsed_function_chain(token)
+                return get_dict_parsed_function_chain(list_tokens)
             elif text_token_first == KEYWORD_FUNCTION_CHAIN:
-                return get_dict_parsed_function_chain(token[1:])
+                return get_dict_parsed_function_chain(list_tokens[1:])
             elif text_token_first[0] == KEYWORD_MEMORY_LOCATION:
 
                 # TODO refactor
                 list_dicts_function_references = m_common_functions.get_list_map(
                         iterable_items=list(
                                 m_common_functions.get_iterator_lists_split(
-                                    list_input=token[1:],
+                                    list_input=list_tokens[1:],
                                     function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
                                     bool_include_split_item=False)) \
                             [1:],
