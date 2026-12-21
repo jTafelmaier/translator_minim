@@ -7,19 +7,19 @@ WHERE Main
     + #Text_raw
     | Split "; "
     | Map [Split ", "]
-    | Map [Person_Finances [AtIndex 0] [GetIntAtIndex 1] [GetIntAtIndex 2]]
+    | Map [Person_Finances [At 0] [GetIntAt 1] [GetIntAt 2]]
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
     WHERE PERSON_FINANCES
         - TEXT #Name
-        - INTEGER #Savings
-        - INTEGER #Debt
+        - INT #Savings
+        - INT #Debt
 
-    WHERE GetIntAtIndex
-        - INTEGER #Index
-        | AtIndex #Index
-        | ToInteger
+    WHERE GetIntAt
+        - INT #Index
+        | At #Index
+        | ToInt
 
     WHERE MessageAverage
         - FUNCTION #F

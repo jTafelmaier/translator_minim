@@ -30,7 +30,7 @@ def get_text_python_definition(
             return {
                 "ANY": "typing.Any",
                 "BOOL": "bool",
-                "INTEGER": "int",
+                "INT": "int",
                 "DECIMAL": "float",
                 "TEXT": "str",
                 "LIST": "typing.List",

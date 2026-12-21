@@ -41,7 +41,7 @@ x | Add 2
 x | If c f1 f2
 x | Function
 x | Method
-x | AtIndex 0
+x | At 0
 x | Slice 1
 x | OverwriteAt 0 42
 x | DeleteAt 0
@@ -58,8 +58,8 @@ x | ToTuple2 f1 f2
 ```bash
 DATA PERSON_FINANCES
     - TEXT name
-    - INTEGER savings
-    - INTEGER debt
+    - INT savings
+    - INT debt
 
 
 WHERE Main
@@ -79,15 +79,15 @@ WHERE Main
 
     WHERE GetDataFinances
         | Split ", "
-        | Person_Finances [AtIndex 0] GetSavings GetDebt
+        | Person_Finances [At 0] GetSavings GetDebt
 
         WHERE GetSavings
-            | AtIndex 1
-            | ToInteger
+            | At 1
+            | ToInt
 
         WHERE GetDebt
-            | AtIndex 2
-            | ToInteger
+            | At 2
+            | ToInt
 
     WHERE GetAverage
         | Sum

@@ -85,7 +85,7 @@ def np_ToText(
     return str(int_input)
 
 
-def np_ToInteger(
+def np_ToInt(
     text_input:str):
 
     return int(text_input)
@@ -272,7 +272,7 @@ def np_Length(
     return len(list_input)
 
 
-def np_AtIndex(
+def np_At(
     list_input:typing.List,
     index:int):
 
