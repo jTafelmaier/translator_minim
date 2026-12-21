@@ -26,7 +26,7 @@ WHERE Main
         - TEXT #Text_prefix
         | Map #Fn
         | Sum
-        | DivideDecimal [#Input | Length]
+        | DivideDecimal [#Input_MessageAverage | Length]
         | ToText
         | AddLeft #Text_prefix
 

@@ -234,9 +234,16 @@ def get_text_python_definition(
 
     def get_text_python_definition_function():
 
+        text_name_function = dict_definition \
+            [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
+
+        text_name_input = TEXT_INPUT \
+            + "_" \
+            + text_name_function
+
         def get_text_operations():
 
-            text_python_current_expression = TEXT_INPUT
+            text_python_current_expression = text_name_input
 
             text_python_finished_expressions = ""
 
@@ -267,7 +274,7 @@ def get_text_python_definition(
         text_body = ",\n" \
             .join(
                 [
-                    TEXT_INPUT] \
+                    text_name_input] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
                             [m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS])) \
@@ -279,8 +286,7 @@ def get_text_python_definition(
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + dict_definition \
-                [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION] \
+            + text_name_function \
             + "(\n" \
             + m_common_functions.get_text_indented_one_level(text_body)
 
