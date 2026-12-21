@@ -6,8 +6,7 @@ WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     + #Text_raw
     | Split "; "
-    | Map [Split ", "]
-    | Map [Person_Finances [At 0] [GetIntAt 1] [GetIntAt 2]]
+    | Map [| Split ", " | Person_Finances [At 0] [| At 1 | ToInt] [| At 2 | ToInt]]
     | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
     | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
@@ -15,11 +14,6 @@ WHERE Main
         - TEXT #Name
         - INT #Savings
         - INT #Debt
-
-    WHERE GetIntAt
-        - INT #Index
-        | At #Index
-        | ToInt
 
     WHERE MessageAverage
         - FUNCTION #Fn

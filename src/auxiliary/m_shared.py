@@ -7,7 +7,8 @@ KEY_CATEGORY_DEFINITION_DATASTRUCTURE = "definition_datastructure"
 KEY_CATEGORY_DEFINITION_FUNCTION = "definition_function"
 KEY_CATEGORY_ARGUMENT = "argument"
 KEY_CATEGORY_LITERAL = "literal"
-KEY_CATEGORY_FUNCTION = "function"
+KEY_CATEGORY_FUNCTION_CHAIN = "function_chain"
+KEY_CATEGORY_FUNCTION_REFERENCE = "function_reference"
 KEY_CATEGORY_MEMORY_READ = "memory_read"
 KEY_CATEGORY_MEMORY_WRITE = "memory_write"
 
@@ -40,6 +41,11 @@ class Argument:
 
     KEY_TEXT_NAME = "name"
     KEY_TEXT_TYPE = "type"
+
+
+class Function_chain:
+
+    KEY_LIST_DICTS_FUNCTION_REFERENCES = "function_references"
 
 
 class Function_reference:

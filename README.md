@@ -56,41 +56,26 @@ x | ToTuple2 f1 f2
 
 #### Program example:
 ```bash
-DATA PERSON_FINANCES
-    - TEXT name
-    - INT savings
-    - INT debt
-
-
 WHERE Main
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
+    + #Text_raw
     | Split "; "
-    | Map GetDataFinances
-    + list_finances
-    | Map Savings
-    | GetAverage
-    | ToText
-    | WriteToConsoleAs [Wrap "Average savings: " "€"]
-    | StartFrom list_finances
-    | Map Debt
-    | GetAverage
-    | ToText
-    | WriteToConsoleAs [Wrap "Average debt: " "€"]
+    | Map [| Split ", " | Person_Finances [At 0] [| At 1 | ToInt] [| At 2 | ToInt]]
+    | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
+    | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
 
-    WHERE GetDataFinances
-        | Split ", "
-        | Person_Finances [At 0] GetSavings GetDebt
+    WHERE PERSON_FINANCES
+        - TEXT #Name
+        - INT #Savings
+        - INT #Debt
 
-        WHERE GetSavings
-            | At 1
-            | ToInt
-
-        WHERE GetDebt
-            | At 2
-            | ToInt
-
-    WHERE GetAverage
+    WHERE MessageAverage
+        - FUNCTION #Fn
+        - TEXT #Text_prefix
+        | Map #Fn
         | Sum
-        | DivideDecimal [input | Length]
+        | DivideDecimal [#Input_MessageAverage | Length]
+        | ToText
+        | AddLeft #Text_prefix
 ```
 
