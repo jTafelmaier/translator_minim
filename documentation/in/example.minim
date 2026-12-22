@@ -8,19 +8,21 @@ WHERE Main
     + #Text_raw
     | Split "; "
     | Map [| Split ", " | Person_Finances [At 0] [| At 1 | ToInt] [| At 2 | ToInt]]
-    | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
-    | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
+    | WriteAverage Savings "Average savings: €"
+    | WriteAverage Debt "Average debt: €"
 
     WHERE PERSON_FINANCES
         - TEXT #Name
         - INT #Savings
         - INT #Debt
 
-    WHERE MessageAverage #Fn #Text_prefix
+    WHERE WriteAverage #Fn #Text_prefix
         =
         | Map #Fn
         | Sum
-        | DivideDecimal [#Input_MessageAverage | Length]
+        | DivideDecimal [#Input_WriteAverage | Length]
         | ToText
         | AddLeft #Text_prefix
+        | WriteToConsole
+        | StartFrom #Input_WriteAverage
 
