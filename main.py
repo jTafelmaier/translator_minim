@@ -40,6 +40,10 @@ def main():
 
     print("All translations successful.")
 
+    from documentation.out import example
+
+    example.np_Main(" ")
+
     return None
 
 

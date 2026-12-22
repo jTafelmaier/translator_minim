@@ -14,10 +14,9 @@ def get_list_data_parsed_minim(
     list_file:typing.List):
 
     KEYWORD_IMPORT = "IMPORT"
-    KEYWORD_DEFINITION_FUNCTION = "WHERE"
-    KEYWORD_DEFINITION_DATASTRUCTURE = "DATA"
-    KEYWORD_FUNCTION_APPLICATION = "|"
+    KEYWORD_FUNCTION_CHAIN = "|"
     KEYWORD_MEMORY_WRITE = "+"
+    KEYWORD_MEMORY_LOCATION = "#"
 
     def is_not_import(
         item_file:typing.Union[typing.Dict, typing.List]):
@@ -55,16 +54,11 @@ def get_list_data_parsed_minim(
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_ARGUMENT,
-                m_shared.Argument.KEY_TEXT_NAME: text_name,
+                m_shared.Argument.KEY_TEXT_NAME: text_name[1:],
                 m_shared.Argument.KEY_TEXT_TYPE: text_type}
 
-        def get_dict_parsed_function(
-            token:typing.Union[str, typing.List]):
-
-            if isinstance(token, list):
-                list_tokens = token
-            else:
-                list_tokens = [token]
+        def get_dict_parsed_function_reference(
+            list_tokens:typing.List):
 
             text_name = list_tokens \
                 [0]
@@ -75,35 +69,51 @@ def get_list_data_parsed_minim(
                     function_map=get_dict_parsed_expression)
 
             return {
-                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION,
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION_REFERENCE,
                 m_shared.Function_reference.KEY_NAME_FUNCTION: text_name,
                 m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS: list_dicts_arguments}
+
+        def get_list_dicts_function_references(
+            list_tokens:typing.List):
+
+            return m_common_functions.get_list_map(
+                    iterable_items=list(
+                            m_common_functions.get_iterator_lists_split(
+                                list_input=list_tokens,
+                                function_start_new_list=lambda token: token == KEYWORD_FUNCTION_CHAIN,
+                                bool_include_split_item=False)) \
+                        [1:],
+                    function_map=get_dict_parsed_function_reference)
+
+        def get_dict_parsed_function_chain(
+            list_tokens:typing.List):
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_FUNCTION_CHAIN,
+                m_shared.Function_chain.KEY_LIST_DICTS_FUNCTION_REFERENCES: get_list_dicts_function_references(list_tokens)}
 
         def get_dict_parsed_expression(
             token:typing.Union[str, typing.List]):
 
             if isinstance(token, list):
-                text_token_first = token \
-                    [0]
+                list_tokens = token
             else:
-                text_token_first = token
+                list_tokens = [token]
 
+            text_token_first = list_tokens \
+                [0]
+
+            # TODO refactor?
             if text_token_first[0].isupper():
-                return get_dict_parsed_function(token)
-            elif text_token_first[0].islower():
-                list_dicts_function_applications = m_common_functions.get_list_map(
-                        iterable_items=list(
-                                m_common_functions.get_iterator_lists_split(
-                                    list_input=token[1:],
-                                    function_start_new_list=lambda x: x == KEYWORD_FUNCTION_APPLICATION,
-                                    bool_include_split_item=False)) \
-                            [1:],
-                        function_map=get_dict_parsed_function)
-
+                # TODO refactor?
+                return get_dict_parsed_function_chain([KEYWORD_FUNCTION_CHAIN] + list_tokens)
+            elif text_token_first == KEYWORD_FUNCTION_CHAIN:
+                return get_dict_parsed_function_chain(list_tokens)
+            elif text_token_first[0] == KEYWORD_MEMORY_LOCATION:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_READ,
-                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first,
-                    m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: list_dicts_function_applications}
+                    m_shared.Memory_read.KEY_TEXT_KEY_MEMORY: text_token_first[1:],
+                    m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS: get_list_dicts_function_references(list_tokens[1:])}
             else:
                 return {
                     m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_LITERAL,
@@ -113,7 +123,8 @@ def get_list_data_parsed_minim(
             list_tokens:typing.List[str]):
 
             text_key_memory = list_tokens \
-                [0]
+                [0] \
+                [1:]
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_MEMORY_WRITE,
@@ -152,7 +163,7 @@ def get_list_data_parsed_minim(
                     [m_common_functions.KEY_LIST_TOKENS] \
                     [0] \
                     in {
-                        KEYWORD_FUNCTION_APPLICATION,
+                        KEYWORD_FUNCTION_CHAIN,
                         KEYWORD_MEMORY_WRITE}
 
             def is_not_operation(
@@ -167,7 +178,7 @@ def get_list_data_parsed_minim(
                     [m_common_functions.KEY_LIST_TOKENS]
 
                 return {
-                    KEYWORD_FUNCTION_APPLICATION: get_dict_parsed_function,
+                    KEYWORD_FUNCTION_CHAIN: get_dict_parsed_function_reference,
                     KEYWORD_MEMORY_WRITE: get_dict_parsed_memory_write} \
                     [list_tokens[0]] \
                     (list_tokens[1:])
@@ -205,11 +216,10 @@ def get_list_data_parsed_minim(
                 m_shared.Definition_function.KEY_LIST_DICTS_OPERATIONS: list_dicts_parsed_operations,
                 m_shared.Definition_function.KEY_LIST_DICTS_INNER_DEFINITIONS: list_dicts_parsed_inner_definitions}
 
-        return {
-            KEYWORD_DEFINITION_DATASTRUCTURE: get_dict_definition_datastructure,
-            KEYWORD_DEFINITION_FUNCTION: get_dict_definition_function} \
-            [get_list_tokens_first()[0]] \
-            ()
+        if get_list_tokens_first()[1].isupper():
+            return get_dict_definition_datastructure()
+        else:
+            return get_dict_definition_function()
 
     list_items_imports, \
     list_items_definitions = m_common_functions.get_pair_lists_partition(

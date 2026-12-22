@@ -17,7 +17,7 @@ def get_text_python_definition(
 
     TEXT_PREFIX_TO_AVOID_NAME_CLASHES = "np_"
     TEXT_INPUT = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-        + "input"
+        + "Input"
     TEXT_FUNCTION = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
         + "function_"
 
@@ -30,10 +30,11 @@ def get_text_python_definition(
             return {
                 "ANY": "typing.Any",
                 "BOOL": "bool",
-                "INTEGER": "int",
+                "INT": "int",
                 "DECIMAL": "float",
                 "TEXT": "str",
-                "LIST": "typing.List"} \
+                "LIST": "typing.List",
+                "FUNCTION": "typing.Callable"} \
                 [text_type_minim]
 
         if isinstance(item_type_minim, list):
@@ -51,19 +52,19 @@ def get_text_python_definition(
 
     def get_text_function_call(
         text_input:str,
-        dict_function:typing.Dict):
+        dict_function_reference:typing.Dict):
 
         text_arguments = ",\n" \
             .join(
                 [
                     text_input] \
                 + m_common_functions.get_list_map(
-                    iterable_items=dict_function \
+                    iterable_items=dict_function_reference \
                         [m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS],
                     function_map=get_text_expression))
 
         return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + dict_function \
+            + dict_function_reference \
                 [m_shared.Function_reference.KEY_NAME_FUNCTION] \
             + "(\n" \
             + m_common_functions.get_text_indented_one_level(text_arguments) \
@@ -77,39 +78,55 @@ def get_text_python_definition(
             return dict_expression \
                 [m_shared.Literal.KEY_TEXT_VALUE]
 
-        def get_text_memory_read():
+        def get_text_apply_functions(
+            text_input:str,
+            list_dicts_function_references:typing.List):
 
-            text_python_current_expression = TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                + dict_expression \
-                    [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY]
+            text_python_current_expression = text_input
 
-            for dict_operation in dict_expression[m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS]:
+            for dict_function_reference in list_dicts_function_references:
                 text_python_current_expression = get_text_function_call(
                         text_input=text_python_current_expression,
-                        dict_function=dict_operation)
+                        dict_function_reference=dict_function_reference)
 
             return text_python_current_expression
 
-        def get_text_function_reference():
+        def get_text_memory_read():
 
-            if len(dict_expression[m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS]) == 0:
-                return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-                    + dict_expression \
-                        [m_shared.Function_reference.KEY_NAME_FUNCTION]
+            return get_text_apply_functions(
+                    text_input=TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                        + dict_expression \
+                            [m_shared.Memory_read.KEY_TEXT_KEY_MEMORY],
+                    list_dicts_function_references=dict_expression \
+                        [m_shared.Memory_read.KEY_LIST_DICTS_FUNCTION_APPLICATIONS])
+
+        def get_text_function_chain():
+
+            list_function_references = dict_expression \
+                [m_shared.Function_chain.KEY_LIST_DICTS_FUNCTION_REFERENCES]
+
+            if len(list_function_references) == 1:
+                dict_function_reference = list_function_references \
+                    [0]
+
+                if len(dict_function_reference[m_shared.Function_reference.KEY_LIST_OBJECTS_ARGUMENTS]) == 0:
+                    return TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
+                        + dict_function_reference \
+                            [m_shared.Function_reference.KEY_NAME_FUNCTION]
 
             TEXT_VAR_FUNCTION_REFERENCE = "x"
 
             return "lambda " \
                 + TEXT_VAR_FUNCTION_REFERENCE \
                 + ": " \
-                + get_text_function_call(
+                + get_text_apply_functions(
                         text_input=TEXT_VAR_FUNCTION_REFERENCE,
-                        dict_function=dict_expression)
+                        list_dicts_function_references=list_function_references)
 
         return {
             m_shared.KEY_CATEGORY_LITERAL: get_text_literal,
             m_shared.KEY_CATEGORY_MEMORY_READ: get_text_memory_read,
-            m_shared.KEY_CATEGORY_FUNCTION: get_text_function_reference} \
+            m_shared.KEY_CATEGORY_FUNCTION_CHAIN: get_text_function_chain} \
             [dict_expression \
                 [m_shared.Object_variable.KEY_TEXT_CATEGORY]] \
             ()
@@ -233,9 +250,16 @@ def get_text_python_definition(
 
     def get_text_python_definition_function():
 
+        text_name_function = dict_definition \
+            [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION]
+
+        text_name_input = TEXT_INPUT \
+            + "_" \
+            + text_name_function
+
         def get_text_operations():
 
-            text_python_current_expression = TEXT_INPUT
+            text_python_current_expression = text_name_input
 
             text_python_finished_expressions = ""
 
@@ -257,7 +281,7 @@ def get_text_python_definition(
                 else:
                     text_python_current_expression = get_text_function_call(
                             text_input=text_python_current_expression,
-                            dict_function=dict_operation)
+                            dict_function_reference=dict_operation)
 
             return text_python_finished_expressions \
                 + "return " \
@@ -266,7 +290,7 @@ def get_text_python_definition(
         text_body = ",\n" \
             .join(
                 [
-                    TEXT_INPUT] \
+                    text_name_input] \
                     + get_list_text_variable_definitions_parsed(
                         dict_definition \
                             [m_shared.Definition_function.KEY_LIST_DICTS_ARGUMENTS])) \
@@ -278,8 +302,7 @@ def get_text_python_definition(
 
         return "def " \
             + TEXT_PREFIX_TO_AVOID_NAME_CLASHES \
-            + dict_definition \
-                [m_shared.Definition_function.KEY_TEXT_NAME_FUNCTION] \
+            + text_name_function \
             + "(\n" \
             + m_common_functions.get_text_indented_one_level(text_body)
 
