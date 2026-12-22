@@ -44,7 +44,7 @@ def get_list_data_parsed_minim(
     def get_dict_parsed_definition(
         list_definition:typing.List):
 
-        def get_dict_parsed_argument(
+        def get_dict_parsed_member(
             item:typing.Dict):
 
             _, \
@@ -56,6 +56,17 @@ def get_list_data_parsed_minim(
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_ARGUMENT,
                 m_shared.Argument.KEY_TEXT_NAME: text_name[1:],
                 m_shared.Argument.KEY_TEXT_TYPE: text_type}
+
+        def get_dict_parsed_argument(
+            item:str):
+
+            text_name = item \
+                [1:]
+
+            return {
+                m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_ARGUMENT,
+                m_shared.Argument.KEY_TEXT_NAME: text_name,
+                m_shared.Argument.KEY_TEXT_TYPE: "ANY"}
 
         def get_dict_parsed_function_reference(
             list_tokens:typing.List):
@@ -144,7 +155,7 @@ def get_list_data_parsed_minim(
             list_dicts_members = m_common_functions.get_list_map(
                     iterable_items=list_definition \
                         [1:],
-                    function_map=get_dict_parsed_argument)
+                    function_map=get_dict_parsed_member)
 
             return {
                 m_shared.Object_variable.KEY_TEXT_CATEGORY: m_shared.KEY_CATEGORY_DEFINITION_DATASTRUCTURE,
@@ -183,22 +194,22 @@ def get_list_data_parsed_minim(
                     [list_tokens[0]] \
                     (list_tokens[1:])
 
-            _, \
-            text_name_function = get_list_tokens_first()
+            list_tokens_first = get_list_tokens_first()
 
-            list_items_arguments, \
-            list_items_remaining = m_common_functions.get_pair_lists_partition(
-                    list_items=list_definition \
-                        [1:],
-                    function_begin_second=is_operation)
+            text_name_function = list_tokens_first \
+                [1]
+
+            list_tokens_arguments = list_tokens_first \
+                [2:]
 
             list_items_operations, \
             list_items_inner_definitions = m_common_functions.get_pair_lists_partition(
-                    list_items=list_items_remaining,
+                    list_items=list_definition \
+                        [2:],
                     function_begin_second=is_not_operation)
 
             list_dicts_arguments = m_common_functions.get_list_map(
-                    iterable_items=list_items_arguments,
+                    iterable_items=list_tokens_arguments,
                     function_map=get_dict_parsed_argument)
 
             list_dicts_parsed_operations = m_common_functions.get_list_map(
