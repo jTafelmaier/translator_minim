@@ -36,7 +36,7 @@ var = x
 </td>
 <td>
 
-```bash
+```csharp
 x | Not
 x | Add 2
 x | If c f1 f2
@@ -57,27 +57,29 @@ x + #var
 </table>
 
 #### Program example:
-```bash
+```csharp
 WHERE Main
+    =
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     + #Text_raw
     | Split "; "
     | Map [| Split ", " | Person_Finances [At 0] [| At 1 | ToInt] [| At 2 | ToInt]]
-    | WriteToConsoleAs [MessageAverage Savings "Average savings: €"]
-    | WriteToConsoleAs [MessageAverage Debt "Average debt: €"]
+    | WriteAverage Savings "Average savings: €"
+    | WriteAverage Debt "Average debt: €"
 
     WHERE PERSON_FINANCES
         - TEXT #Name
         - INT #Savings
         - INT #Debt
 
-    WHERE MessageAverage
-        - FUNCTION #Fn
-        - TEXT #Text_prefix
+    WHERE WriteAverage #Fn #Text_prefix
+        =
         | Map #Fn
         | Sum
-        | DivideDecimal [#Input_MessageAverage | Length]
+        | DivideDecimal [#Input_WriteAverage | Length]
         | ToText
         | AddLeft #Text_prefix
+        | WriteToConsole
+        | StartFrom #Input_WriteAverage
 ```
 
