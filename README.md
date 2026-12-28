@@ -3,7 +3,7 @@
 ## MINIM
 
 #### A programming language with:
-- unified syntax across every type of function; execution order is reading order
+- unified, compact syntax; execution order is reading order
 - few brackets and other special characters
 - static typing
 - stateless sub-language
