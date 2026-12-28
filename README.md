@@ -59,7 +59,6 @@ x + #var
 #### Program example:
 ```csharp
 WHERE Main
-    =
     | StartFrom "Amanda, 40000, 0; John, 20000, 1000; Pauline, 10000, 8000; Rico, 40000, 2000"
     + #Text_raw
     | Split "; "
@@ -73,7 +72,6 @@ WHERE Main
         - INT #Debt
 
     WHERE WriteAverage #Fn #Text_prefix
-        =
         | Map #Fn
         | Sum
         | DivideDecimal [#Input_WriteAverage | Length]

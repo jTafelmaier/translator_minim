@@ -205,7 +205,7 @@ def get_list_data_parsed_minim(
             list_items_operations, \
             list_items_inner_definitions = m_common_functions.get_pair_lists_partition(
                     list_items=list_definition \
-                        [2:],
+                        [1:],
                     function_begin_second=is_not_operation)
 
             list_dicts_arguments = m_common_functions.get_list_map(
