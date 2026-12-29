@@ -3,6 +3,7 @@
 
 
 Translator features, in order:
+- variable definition (WHERE #variable...)
 - type inference checking for literals
 - type inference checking for expressions using built in functions
 - type inference checking for user-defined functions
